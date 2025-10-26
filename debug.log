@@ -1,0 +1,1014 @@
+2025-10-20T18:47:07.469+0530 [INFO]  Terraform version: 1.5.7
+2025-10-20T18:47:07.469+0530 [DEBUG] using github.com/hashicorp/go-tfe v1.26.0
+2025-10-20T18:47:07.469+0530 [DEBUG] using github.com/hashicorp/hcl/v2 v2.16.2
+2025-10-20T18:47:07.469+0530 [DEBUG] using github.com/hashicorp/terraform-svchost v0.1.0
+2025-10-20T18:47:07.469+0530 [DEBUG] using github.com/zclconf/go-cty v1.12.2
+2025-10-20T18:47:07.469+0530 [INFO]  Go runtime version: go1.23.1
+2025-10-20T18:47:07.469+0530 [INFO]  CLI args: []string{"terraform", "apply", "-var-file=uat.tfvars", "-var=region=us-east-1", "--auto-approve"}
+2025-10-20T18:47:07.469+0530 [DEBUG] Attempting to open CLI config file: /Users/sabiralisk/.terraformrc
+2025-10-20T18:47:07.469+0530 [DEBUG] File doesn't exist, but doesn't need to. Ignoring.
+2025-10-20T18:47:07.469+0530 [DEBUG] ignoring non-existing provider search directory terraform.d/plugins
+2025-10-20T18:47:07.469+0530 [DEBUG] ignoring non-existing provider search directory /Users/sabiralisk/.terraform.d/plugins
+2025-10-20T18:47:07.469+0530 [DEBUG] ignoring non-existing provider search directory /Users/sabiralisk/Library/Application Support/io.terraform/plugins
+2025-10-20T18:47:07.469+0530 [DEBUG] ignoring non-existing provider search directory /Library/Application Support/io.terraform/plugins
+2025-10-20T18:47:07.469+0530 [INFO]  CLI command args: []string{"apply", "-var-file=uat.tfvars", "-var=region=us-east-1", "--auto-approve"}
+2025-10-20T18:47:07.473+0530 [INFO]  AWS Auth provider used: "SharedCredentialsProvider"
+2025-10-20T18:47:07.473+0530 [DEBUG] Trying to get account information via sts:GetCallerIdentity
+2025-10-20T18:47:07.473+0530 [DEBUG] [aws-sdk-go] DEBUG: Request sts/GetCallerIdentity Details:
+---[ REQUEST POST-SIGN ]-----------------------------
+POST / HTTP/1.1
+Host: sts.amazonaws.com
+User-Agent: APN/1.0 HashiCorp/1.0 Terraform/1.5.7 aws-sdk-go/1.44.122 (go1.23.1; darwin; arm64)
+Content-Length: 43
+Authorization: AWS4-HMAC-SHA256 Credential=AKIAWCYX76QTEPO35UHN/20251020/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=0ce8eeeafc75074ec6b4b95d7f9f5f5c552f58a2b5c7579b735c9684ea0c7e54
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+X-Amz-Date: 20251020T131707Z
+Accept-Encoding: gzip
+
+Action=GetCallerIdentity&Version=2011-06-15
+-----------------------------------------------------
+2025-10-20T18:47:08.989+0530 [DEBUG] [aws-sdk-go] DEBUG: Response sts/GetCallerIdentity Details:
+---[ RESPONSE ]--------------------------------------
+HTTP/1.1 200 OK
+Connection: close
+Content-Length: 387
+Content-Type: text/xml
+Date: Mon, 20 Oct 2025 13:17:08 GMT
+X-Amz-Sts-Extended-Request-Id: MTp1cy1lYXN0LTE6MTc2MDk2NjIyODkxOTpHOlRNa0cyaWV4
+X-Amzn-Requestid: b4101738-7f75-47a6-8cc6-50b10db45813
+
+
+-----------------------------------------------------
+2025-10-20T18:47:08.989+0530 [DEBUG] [aws-sdk-go] <GetCallerIdentityResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
+  <GetCallerIdentityResult>
+    <Arn>arn:aws:iam::418272769062:root</Arn>
+    <UserId>418272769062</UserId>
+    <Account>418272769062</Account>
+  </GetCallerIdentityResult>
+  <ResponseMetadata>
+    <RequestId>b4101738-7f75-47a6-8cc6-50b10db45813</RequestId>
+  </ResponseMetadata>
+</GetCallerIdentityResponse>
+2025-10-20T18:47:09.370+0530 [DEBUG] checking for provisioner in "."
+2025-10-20T18:47:09.370+0530 [DEBUG] checking for provisioner in "/opt/homebrew/bin"
+2025-10-20T18:47:09.371+0530 [INFO]  backend/local: starting Apply operation
+2025-10-20T18:47:09.371+0530 [DEBUG] [aws-sdk-go] DEBUG: Request s3/ListObjects Details:
+---[ REQUEST POST-SIGN ]-----------------------------
+GET /?max-keys=1000&prefix=env%3A%2F HTTP/1.1
+Host: workspace-statefile-bucket.s3.amazonaws.com
+User-Agent: APN/1.0 HashiCorp/1.0 Terraform/1.5.7 aws-sdk-go/1.44.122 (go1.23.1; darwin; arm64)
+Authorization: AWS4-HMAC-SHA256 Credential=AKIAWCYX76QTEPO35UHN/20251020/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=0dee2a8bdbc683e2f1ae0d99bc7b388dc16224d84ca6efadc69e36b43bfc5c70
+X-Amz-Content-Sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+X-Amz-Date: 20251020T131709Z
+Accept-Encoding: gzip
+
+
+-----------------------------------------------------
+2025-10-20T18:47:10.487+0530 [DEBUG] [aws-sdk-go] DEBUG: Response s3/ListObjects Details:
+---[ RESPONSE ]--------------------------------------
+HTTP/1.1 200 OK
+Connection: close
+Transfer-Encoding: chunked
+Content-Type: application/xml
+Date: Mon, 20 Oct 2025 13:17:11 GMT
+Server: AmazonS3
+X-Amz-Bucket-Region: us-east-1
+X-Amz-Id-2: 2WTWprqAnbzTGkT1S9aQ77mW/GNbvI+4CLzC+CrMxbebfoQv0PJsmw/4cW/jL7uM3ARogj1lPO588XyxRWTRINf3UCr+7Pg9
+X-Amz-Request-Id: KQGAHAVSZA543G3Q
+
+
+-----------------------------------------------------
+2025-10-20T18:47:10.487+0530 [DEBUG] [aws-sdk-go] <?xml version="1.0" encoding="UTF-8"?>
+<ListBucketResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Name>workspace-statefile-bucket</Name><Prefix>env:/</Prefix><Marker></Marker><MaxKeys>1000</MaxKeys><IsTruncated>false</IsTruncated><Contents><Key>env:/dev/terraform.tfstate</Key><LastModified>2025-10-20T11:18:35.000Z</LastModified><ETag>&quot;db809cfda0eb9b00e57d4c3ed7c0b5bd&quot;</ETag><ChecksumAlgorithm>CRC64NVME</ChecksumAlgorithm><ChecksumType>FULL_OBJECT</ChecksumType><Size>14589</Size><Owner><ID>5d0545d0e5d1362320c9019a09fab66ca681cf5b9bf1845c290b5c615898acce</ID></Owner><StorageClass>STANDARD</StorageClass></Contents><Contents><Key>env:/prod/terraform.tfstate</Key><LastModified>2025-10-20T12:11:51.000Z</LastModified><ETag>&quot;24c78e776e3221ff0d16217b639c0a26&quot;</ETag><ChecksumAlgorithm>CRC64NVME</ChecksumAlgorithm><ChecksumType>FULL_OBJECT</ChecksumType><Size>14543</Size><Owner><ID>5d0545d0e5d1362320c9019a09fab66ca681cf5b9bf1845c290b5c615898acce</ID></Owner><StorageClass>STANDARD</StorageClass></Contents><Contents><Key>env:/uat/terraform.tfstate</Key><LastModified>2025-10-20T11:45:37.000Z</LastModified><ETag>&quot;5666ad986ad28d8aebe08e966577b83e&quot;</ETag><ChecksumAlgorithm>CRC64NVME</ChecksumAlgorithm><ChecksumType>FULL_OBJECT</ChecksumType><Size>9163</Size><Owner><ID>5d0545d0e5d1362320c9019a09fab66ca681cf5b9bf1845c290b5c615898acce</ID></Owner><StorageClass>STANDARD</StorageClass></Contents></ListBucketResult>
+2025-10-20T18:47:10.488+0530 [DEBUG] [aws-sdk-go] DEBUG: Request s3/GetObject Details:
+---[ REQUEST POST-SIGN ]-----------------------------
+GET /env%3A/uat/terraform.tfstate HTTP/1.1
+Host: workspace-statefile-bucket.s3.amazonaws.com
+User-Agent: APN/1.0 HashiCorp/1.0 Terraform/1.5.7 aws-sdk-go/1.44.122 (go1.23.1; darwin; arm64)
+Authorization: AWS4-HMAC-SHA256 Credential=AKIAWCYX76QTEPO35UHN/20251020/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=4e9f46a13859a2fed062a291ae34526f0b0ef4d97a8cf5990691eea10270e924
+X-Amz-Content-Sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+X-Amz-Date: 20251020T131710Z
+Accept-Encoding: gzip
+
+
+-----------------------------------------------------
+2025-10-20T18:47:11.531+0530 [DEBUG] [aws-sdk-go] DEBUG: Response s3/GetObject Details:
+---[ RESPONSE ]--------------------------------------
+HTTP/1.1 200 OK
+Connection: close
+Content-Length: 9163
+Accept-Ranges: bytes
+Content-Type: application/json
+Date: Mon, 20 Oct 2025 13:17:12 GMT
+Etag: "5666ad986ad28d8aebe08e966577b83e"
+Last-Modified: Mon, 20 Oct 2025 11:45:37 GMT
+Server: AmazonS3
+X-Amz-Id-2: AlbRQ6wb/g7gzfbHhf75O4Dd8nlbr4I7Yf+A8hdUw7uLHqRkxtC0ZVNUYf/jlsriVgVoiBumtLzkpskpFzpQJQ==
+X-Amz-Request-Id: 1AVKMTY8X5F6VZNA
+X-Amz-Server-Side-Encryption: AES256
+X-Amz-Version-Id: R_EWY2TSx2hcLm2x_T_qHkqgUZywWzRX
+
+
+-----------------------------------------------------
+2025-10-20T18:47:11.531+0530 [DEBUG] [aws-sdk-go]
+2025-10-20T18:47:11.535+0530 [DEBUG] created provider logger: level=debug
+2025-10-20T18:47:11.535+0530 [INFO]  provider: configuring client automatic mTLS
+2025-10-20T18:47:11.548+0530 [DEBUG] provider: starting plugin: path=.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5 args=[.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5]
+2025-10-20T18:47:11.586+0530 [DEBUG] provider: plugin started: path=.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5 pid=1372
+2025-10-20T18:47:11.586+0530 [DEBUG] provider: waiting for RPC address: path=.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5
+2025-10-20T18:47:11.685+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Starting github.com/hashicorp/terraform-provider-aws@6.17.0 (go1.24.8)...
+2025-10-20T18:47:11.685+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Creating Terraform AWS Provider (SDKv2-style)...
+2025-10-20T18:47:11.698+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Initializing Terraform AWS Provider (SDKv2-style)...
+2025-10-20T18:47:11.707+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Creating Terraform AWS Provider (Framework-style)...
+2025-10-20T18:47:11.716+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Initializing Terraform AWS Provider (Framework-style)...
+2025-10-20T18:47:11.716+0530 [INFO]  provider.terraform-provider-aws_v6.17.0_x5: configuring server automatic mTLS: timestamp=2025-10-20T18:47:11.716+0530
+2025-10-20T18:47:11.720+0530 [DEBUG] provider: using plugin: version=5
+2025-10-20T18:47:11.720+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: plugin address: address=/var/folders/lf/j24wyv41223ckdwsq8_wsc7m0000gn/T/plugin2837283977 network=unix timestamp=2025-10-20T18:47:11.720+0530
+2025-10-20T18:47:12.190+0530 [DEBUG] provider.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+2025-10-20T18:47:12.194+0530 [DEBUG] provider: plugin process exited: path=.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5 pid=1372
+2025-10-20T18:47:12.200+0530 [DEBUG] provider: plugin exited
+2025-10-20T18:47:12.200+0530 [DEBUG] Building and walking validate graph
+2025-10-20T18:47:12.200+0530 [DEBUG] ProviderTransformer: "aws_vpc.Vpc-Terraform" (*terraform.NodeValidatableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:12.200+0530 [DEBUG] ProviderTransformer: "aws_internet_gateway.Igw-Terraform" (*terraform.NodeValidatableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:12.200+0530 [DEBUG] ProviderTransformer: "aws_security_group.allow_all" (*terraform.NodeValidatableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:12.200+0530 [DEBUG] ProviderTransformer: "aws_route_table.rt-Terraform" (*terraform.NodeValidatableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:12.200+0530 [DEBUG] ProviderTransformer: "aws_instance.web-1" (*terraform.NodeValidatableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:12.200+0530 [DEBUG] ProviderTransformer: "aws_route_table_association.rta-Public-Terraform" (*terraform.NodeValidatableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:12.200+0530 [DEBUG] ProviderTransformer: "aws_subnet.Subnet-Public-Terraform" (*terraform.NodeValidatableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:12.200+0530 [DEBUG] ReferenceTransformer: "aws_vpc.Vpc-Terraform" references: [var.cidr_block]
+2025-10-20T18:47:12.200+0530 [DEBUG] ReferenceTransformer: "aws_internet_gateway.Igw-Terraform" references: [aws_vpc.Vpc-Terraform]
+2025-10-20T18:47:12.200+0530 [DEBUG] ReferenceTransformer: "aws_security_group.allow_all" references: [aws_vpc.Vpc-Terraform var.ingress_from_port var.ingress_to_port]
+2025-10-20T18:47:12.200+0530 [DEBUG] ReferenceTransformer: "var.subnet_cidr_block" references: []
+2025-10-20T18:47:12.200+0530 [DEBUG] ReferenceTransformer: "var.ingress_from_port" references: []
+2025-10-20T18:47:12.200+0530 [DEBUG] ReferenceTransformer: "aws_route_table.rt-Terraform" references: [aws_vpc.Vpc-Terraform var.rt_cidr_block aws_internet_gateway.Igw-Terraform]
+2025-10-20T18:47:12.202+0530 [DEBUG] ReferenceTransformer: "var.instance_type" references: []
+2025-10-20T18:47:12.202+0530 [DEBUG] ReferenceTransformer: "var.rt_cidr_block" references: []
+2025-10-20T18:47:12.202+0530 [DEBUG] ReferenceTransformer: "var.region" references: []
+2025-10-20T18:47:12.202+0530 [INFO]  ReferenceTransformer: reference not found: "terraform.workspace"
+2025-10-20T18:47:12.202+0530 [INFO]  ReferenceTransformer: reference not found: "terraform.workspace"
+2025-10-20T18:47:12.202+0530 [INFO]  ReferenceTransformer: reference not found: "terraform.workspace"
+2025-10-20T18:47:12.202+0530 [DEBUG] ReferenceTransformer: "aws_instance.web-1" references: [var.instance_type aws_security_group.allow_all aws_subnet.Subnet-Public-Terraform var.key_name var.amis var.region var.azs]
+2025-10-20T18:47:12.202+0530 [DEBUG] ReferenceTransformer: "aws_route_table_association.rta-Public-Terraform" references: [aws_route_table.rt-Terraform aws_subnet.Subnet-Public-Terraform]
+2025-10-20T18:47:12.202+0530 [DEBUG] ReferenceTransformer: "var.amis" references: []
+2025-10-20T18:47:12.202+0530 [DEBUG] ReferenceTransformer: "var.azs" references: []
+2025-10-20T18:47:12.202+0530 [DEBUG] ReferenceTransformer: "var.ingress_to_port" references: []
+2025-10-20T18:47:12.202+0530 [DEBUG] ReferenceTransformer: "var.ec2_associate_public_ip_address" references: []
+2025-10-20T18:47:12.202+0530 [DEBUG] ReferenceTransformer: "provider[\"registry.terraform.io/hashicorp/aws\"]" references: [var.region]
+2025-10-20T18:47:12.202+0530 [DEBUG] ReferenceTransformer: "aws_subnet.Subnet-Public-Terraform" references: [var.azs var.subnet_cidr_block aws_vpc.Vpc-Terraform]
+2025-10-20T18:47:12.202+0530 [DEBUG] ReferenceTransformer: "var.cidr_block" references: []
+2025-10-20T18:47:12.202+0530 [DEBUG] ReferenceTransformer: "var.key_name" references: []
+2025-10-20T18:47:12.202+0530 [DEBUG] Starting graph walk: walkValidate
+2025-10-20T18:47:12.203+0530 [DEBUG] created provider logger: level=debug
+2025-10-20T18:47:12.203+0530 [INFO]  provider: configuring client automatic mTLS
+2025-10-20T18:47:12.204+0530 [DEBUG] provider: starting plugin: path=.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5 args=[.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5]
+2025-10-20T18:47:12.216+0530 [DEBUG] provider: plugin started: path=.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5 pid=1384
+2025-10-20T18:47:12.216+0530 [DEBUG] provider: waiting for RPC address: path=.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5
+2025-10-20T18:47:12.299+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Starting github.com/hashicorp/terraform-provider-aws@6.17.0 (go1.24.8)...
+2025-10-20T18:47:12.299+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Creating Terraform AWS Provider (SDKv2-style)...
+2025-10-20T18:47:12.311+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Initializing Terraform AWS Provider (SDKv2-style)...
+2025-10-20T18:47:12.320+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Creating Terraform AWS Provider (Framework-style)...
+2025-10-20T18:47:12.328+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Initializing Terraform AWS Provider (Framework-style)...
+2025-10-20T18:47:12.329+0530 [INFO]  provider.terraform-provider-aws_v6.17.0_x5: configuring server automatic mTLS: timestamp=2025-10-20T18:47:12.329+0530
+2025-10-20T18:47:12.333+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: plugin address: address=/var/folders/lf/j24wyv41223ckdwsq8_wsc7m0000gn/T/plugin4136024706 network=unix timestamp=2025-10-20T18:47:12.333+0530
+2025-10-20T18:47:12.333+0530 [DEBUG] provider: using plugin: version=5
+2025-10-20T18:47:12.769+0530 [DEBUG] provider.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+2025-10-20T18:47:12.772+0530 [DEBUG] provider: plugin process exited: path=.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5 pid=1384
+2025-10-20T18:47:12.775+0530 [DEBUG] provider: plugin exited
+2025-10-20T18:47:12.775+0530 [INFO]  backend/local: apply calling Plan
+2025-10-20T18:47:12.775+0530 [DEBUG] Building and walking plan graph for NormalMode
+2025-10-20T18:47:12.775+0530 [DEBUG] ProviderTransformer: "aws_security_group.allow_all (expand)" (*terraform.nodeExpandPlannableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:12.775+0530 [DEBUG] ProviderTransformer: "aws_instance.web-1 (expand)" (*terraform.nodeExpandPlannableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:12.775+0530 [DEBUG] ProviderTransformer: "aws_subnet.Subnet-Public-Terraform (expand)" (*terraform.nodeExpandPlannableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:12.775+0530 [DEBUG] ProviderTransformer: "aws_route_table.rt-Terraform (expand)" (*terraform.nodeExpandPlannableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:12.775+0530 [DEBUG] ProviderTransformer: "aws_vpc.Vpc-Terraform (expand)" (*terraform.nodeExpandPlannableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:12.775+0530 [DEBUG] ProviderTransformer: "aws_route_table_association.rta-Public-Terraform (expand)" (*terraform.nodeExpandPlannableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:12.775+0530 [DEBUG] ProviderTransformer: "aws_internet_gateway.Igw-Terraform (expand)" (*terraform.nodeExpandPlannableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:12.775+0530 [DEBUG] ReferenceTransformer: "var.ingress_to_port" references: []
+2025-10-20T18:47:12.775+0530 [DEBUG] ReferenceTransformer: "aws_vpc.Vpc-Terraform (expand)" references: [var.cidr_block]
+2025-10-20T18:47:12.775+0530 [DEBUG] ReferenceTransformer: "aws_route_table_association.rta-Public-Terraform (expand)" references: [aws_route_table.rt-Terraform (expand) aws_subnet.Subnet-Public-Terraform (expand)]
+2025-10-20T18:47:12.775+0530 [DEBUG] ReferenceTransformer: "var.cidr_block" references: []
+2025-10-20T18:47:12.775+0530 [DEBUG] ReferenceTransformer: "var.azs" references: []
+2025-10-20T18:47:12.775+0530 [DEBUG] ReferenceTransformer: "var.subnet_cidr_block" references: []
+2025-10-20T18:47:12.775+0530 [DEBUG] ReferenceTransformer: "aws_internet_gateway.Igw-Terraform (expand)" references: [aws_vpc.Vpc-Terraform (expand)]
+2025-10-20T18:47:12.775+0530 [DEBUG] ReferenceTransformer: "aws_security_group.allow_all (expand)" references: [aws_vpc.Vpc-Terraform (expand) var.ingress_to_port var.ingress_from_port]
+2025-10-20T18:47:12.775+0530 [DEBUG] ReferenceTransformer: "var.instance_type" references: []
+2025-10-20T18:47:12.775+0530 [DEBUG] ReferenceTransformer: "provider[\"registry.terraform.io/hashicorp/aws\"]" references: [var.region]
+2025-10-20T18:47:12.775+0530 [INFO]  ReferenceTransformer: reference not found: "terraform.workspace"
+2025-10-20T18:47:12.775+0530 [INFO]  ReferenceTransformer: reference not found: "terraform.workspace"
+2025-10-20T18:47:12.775+0530 [INFO]  ReferenceTransformer: reference not found: "terraform.workspace"
+2025-10-20T18:47:12.775+0530 [DEBUG] ReferenceTransformer: "aws_instance.web-1 (expand)" references: [var.key_name aws_subnet.Subnet-Public-Terraform (expand) var.amis var.region var.instance_type var.azs aws_security_group.allow_all (expand)]
+2025-10-20T18:47:12.775+0530 [DEBUG] ReferenceTransformer: "var.amis" references: []
+2025-10-20T18:47:12.775+0530 [DEBUG] ReferenceTransformer: "var.rt_cidr_block" references: []
+2025-10-20T18:47:12.775+0530 [DEBUG] ReferenceTransformer: "var.ec2_associate_public_ip_address" references: []
+2025-10-20T18:47:12.775+0530 [DEBUG] ReferenceTransformer: "aws_subnet.Subnet-Public-Terraform (expand)" references: [var.subnet_cidr_block aws_vpc.Vpc-Terraform (expand) var.azs]
+2025-10-20T18:47:12.775+0530 [DEBUG] ReferenceTransformer: "aws_route_table.rt-Terraform (expand)" references: [aws_vpc.Vpc-Terraform (expand) aws_internet_gateway.Igw-Terraform (expand) var.rt_cidr_block]
+2025-10-20T18:47:12.777+0530 [DEBUG] ReferenceTransformer: "var.region" references: []
+2025-10-20T18:47:12.777+0530 [DEBUG] ReferenceTransformer: "var.ingress_from_port" references: []
+2025-10-20T18:47:12.777+0530 [DEBUG] ReferenceTransformer: "var.key_name" references: []
+2025-10-20T18:47:12.778+0530 [DEBUG] Starting graph walk: walkPlan
+2025-10-20T18:47:12.778+0530 [DEBUG] created provider logger: level=debug
+2025-10-20T18:47:12.778+0530 [INFO]  provider: configuring client automatic mTLS
+2025-10-20T18:47:12.780+0530 [DEBUG] provider: starting plugin: path=.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5 args=[.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5]
+2025-10-20T18:47:12.791+0530 [DEBUG] provider: plugin started: path=.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5 pid=1385
+2025-10-20T18:47:12.791+0530 [DEBUG] provider: waiting for RPC address: path=.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5
+2025-10-20T18:47:12.875+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Starting github.com/hashicorp/terraform-provider-aws@6.17.0 (go1.24.8)...
+2025-10-20T18:47:12.875+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Creating Terraform AWS Provider (SDKv2-style)...
+2025-10-20T18:47:12.887+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Initializing Terraform AWS Provider (SDKv2-style)...
+2025-10-20T18:47:12.898+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Creating Terraform AWS Provider (Framework-style)...
+2025-10-20T18:47:12.904+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Initializing Terraform AWS Provider (Framework-style)...
+2025-10-20T18:47:12.905+0530 [INFO]  provider.terraform-provider-aws_v6.17.0_x5: configuring server automatic mTLS: timestamp=2025-10-20T18:47:12.905+0530
+2025-10-20T18:47:12.909+0530 [DEBUG] provider: using plugin: version=5
+2025-10-20T18:47:12.909+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: plugin address: address=/var/folders/lf/j24wyv41223ckdwsq8_wsc7m0000gn/T/plugin25504044 network=unix timestamp=2025-10-20T18:47:12.909+0530
+2025-10-20T18:47:13.334+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Configuring Terraform AWS Provider: @caller=github.com/hashicorp/terraform-provider-aws/internal/conns/config.go:143 tf_req_id=cd1ad39a-e9c1-1364-84f5-5123c0e089af tf_rpc=ConfigureProvider @module=aws tf_mux_provider=*schema.GRPCProviderServer tf_provider_addr=registry.terraform.io/hashicorp/aws timestamp=2025-10-20T18:47:13.334+0530
+2025-10-20T18:47:13.334+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Resolving credentials provider: tf_mux_provider=*schema.GRPCProviderServer @module=aws.aws-base tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=cd1ad39a-e9c1-1364-84f5-5123c0e089af tf_rpc=ConfigureProvider @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:47 timestamp=2025-10-20T18:47:13.334+0530
+2025-10-20T18:47:13.334+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Loading configuration: @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:47 tf_mux_provider=*schema.GRPCProviderServer tf_rpc=ConfigureProvider @module=aws.aws-base tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=cd1ad39a-e9c1-1364-84f5-5123c0e089af timestamp=2025-10-20T18:47:13.334+0530
+2025-10-20T18:47:13.334+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Retrieving credentials: tf_rpc=ConfigureProvider @module=aws.aws-base tf_req_id=cd1ad39a-e9c1-1364-84f5-5123c0e089af @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:47 tf_mux_provider=*schema.GRPCProviderServer tf_provider_addr=registry.terraform.io/hashicorp/aws timestamp=2025-10-20T18:47:13.334+0530
+2025-10-20T18:47:13.334+0530 [INFO]  provider.terraform-provider-aws_v6.17.0_x5: Retrieved credentials: @module=aws.aws-base tf_mux_provider=*schema.GRPCProviderServer tf_req_id=cd1ad39a-e9c1-1364-84f5-5123c0e089af tf_provider_addr=registry.terraform.io/hashicorp/aws tf_rpc=ConfigureProvider @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:39 tf_aws.credentials_source="SharedConfigCredentials: /Users/sabiralisk/.aws/credentials" timestamp=2025-10-20T18:47:13.334+0530
+2025-10-20T18:47:13.334+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Loading configuration: tf_mux_provider=*schema.GRPCProviderServer tf_req_id=cd1ad39a-e9c1-1364-84f5-5123c0e089af tf_rpc=ConfigureProvider @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:47 @module=aws.aws-base tf_provider_addr=registry.terraform.io/hashicorp/aws timestamp=2025-10-20T18:47:13.334+0530
+2025-10-20T18:47:13.334+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Retrieving AWS account details: @module=aws tf_mux_provider=*schema.GRPCProviderServer tf_rpc=ConfigureProvider tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=cd1ad39a-e9c1-1364-84f5-5123c0e089af @caller=github.com/hashicorp/terraform-provider-aws/internal/conns/config.go:167 timestamp=2025-10-20T18:47:13.334+0530
+2025-10-20T18:47:13.334+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Retrieving caller identity from STS: tf_mux_provider=*schema.GRPCProviderServer tf_req_id=cd1ad39a-e9c1-1364-84f5-5123c0e089af tf_rpc=ConfigureProvider @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:47 tf_provider_addr=registry.terraform.io/hashicorp/aws @module=aws.aws-base timestamp=2025-10-20T18:47:13.334+0530
+2025-10-20T18:47:13.335+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: http.request.header.amz_sdk_invocation_id=f7653a73-3d28-407a-85b9-6b8761795b1b rpc.system=aws-api tf_aws.signing_region= tf_mux_provider=*schema.GRPCProviderServer @module=aws.aws-base http.request.body="Action=GetCallerIdentity&Version=2011-06-15
+" http.request.header.amz_sdk_request="attempt=1; max=25" aws.region=us-east-1 http.method=POST http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/sts/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" http.request.header.x_amz_date=20251020T131713Z http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/sts#1.38.6 m/n" net.peer.name=sts.us-east-1.amazonaws.com rpc.method=GetCallerIdentity rpc.service=STS tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=cd1ad39a-e9c1-1364-84f5-5123c0e089af tf_rpc=ConfigureProvider @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:47 http.request.header.content_type=application/x-www-form-urlencoded http.request_content_length=43 http.url=https://sts.us-east-1.amazonaws.com/ tf_aws.sdk=aws-sdk-go-v2 timestamp=2025-10-20T18:47:13.335+0530
+2025-10-20T18:47:15.163+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: http.response.header.x_amzn_requestid=c50dbf5f-11e6-4408-a552-6f93eb688d2b tf_provider_addr=registry.terraform.io/hashicorp/aws tf_rpc=ConfigureProvider aws.region=us-east-1 http.response.header.content_type=text/xml http.response.header.x_amz_sts_extended_request_id=MTp1cy1lYXN0LTE6MTc2MDk2NjIzNTA5NjpSOlk3Q3VDOHpH @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:47 http.response.body="<GetCallerIdentityResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
+  <GetCallerIdentityResult>
+    <Arn>arn:aws:iam::418272769062:root</Arn>
+    <UserId>418272769062</UserId>
+    <Account>418272769062</Account>
+  </GetCallerIdentityResult>
+  <ResponseMetadata>
+    <RequestId>c50dbf5f-11e6-4408-a552-6f93eb688d2b</RequestId>
+  </ResponseMetadata>
+</GetCallerIdentityResponse>
+" http.response_content_length=387 http.status_code=200 rpc.system=aws-api tf_aws.sdk=aws-sdk-go-v2 tf_mux_provider=*schema.GRPCProviderServer @module=aws.aws-base rpc.service=STS tf_aws.signing_region= tf_req_id=cd1ad39a-e9c1-1364-84f5-5123c0e089af http.duration=1827 http.response.header.date="Mon, 20 Oct 2025 13:17:15 GMT" rpc.method=GetCallerIdentity timestamp=2025-10-20T18:47:15.163+0530
+2025-10-20T18:47:15.163+0530 [INFO]  provider.terraform-provider-aws_v6.17.0_x5: Retrieved caller identity from STS: tf_provider_addr=registry.terraform.io/hashicorp/aws @module=aws.aws-base tf_mux_provider=*schema.GRPCProviderServer tf_req_id=cd1ad39a-e9c1-1364-84f5-5123c0e089af tf_rpc=ConfigureProvider @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:39 timestamp=2025-10-20T18:47:15.163+0530
+2025-10-20T18:47:15.165+0530 [INFO]  ReferenceTransformer: reference not found: "var.cidr_block"
+2025-10-20T18:47:15.165+0530 [DEBUG] ReferenceTransformer: "aws_vpc.Vpc-Terraform" references: []
+[0m[1maws_vpc.Vpc-Terraform: Refreshing state... [id=vpc-05e83612eecfc1d47][0m
+2025-10-20T18:47:15.171+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/ec2#1.257.0 m/C,n" tf_mux_provider=*schema.GRPCProviderServer http.request.header.amz_sdk_request="attempt=1; max=25" http.request.header.x_amz_date=20251020T131715Z net.peer.name=ec2.us-east-1.amazonaws.com rpc.service=EC2 @module=aws http.request.header.amz_sdk_invocation_id=b2677b8d-acda-4e6c-9db1-9e8c915fb2ce http.method=POST rpc.method=DescribeVpcs aws.region=us-east-1 http.request.body="Action=DescribeVpcs&Version=2016-11-15&VpcId.1=vpc-05e83612eecfc1d47
+" http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" http.url=https://ec2.us-east-1.amazonaws.com/ tf_aws.signing_region= tf_req_id=9be4aab9-3dde-2f4c-36e3-f1b435e651d8 tf_resource_type=aws_vpc tf_provider_addr=registry.terraform.io/hashicorp/aws tf_rpc=ReadResource @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 tf_aws.sdk=aws-sdk-go-v2 rpc.system=aws-api http.request.header.content_type=application/x-www-form-urlencoded http.request_content_length=68 timestamp=2025-10-20T18:47:15.171+0530
+2025-10-20T18:47:16.845+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: http.response.header.date="Mon, 20 Oct 2025 13:17:16 GMT" http.status_code=200 tf_mux_provider=*schema.GRPCProviderServer tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=9be4aab9-3dde-2f4c-36e3-f1b435e651d8 tf_rpc=ReadResource http.response.header.content_type=text/xml;charset=UTF-8 http.response.header.strict_transport_security="max-age=31536000; includeSubDomains" http.response.header.x_amzn_requestid=6279c97a-4a7e-40a6-beff-23a17059c551 rpc.service=EC2 @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 http.response.body="<?xml version="1.0" encoding="UTF-8"?>
+<DescribeVpcsResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
+    <requestId>6279c97a-4a7e-40a6-beff-23a17059c551</requestId>
+    <vpcSet>
+        <item>
+            <vpcId>vpc-05e83612eecfc1d47</vpcId>
+            <ownerId>418272769062</ownerId>
+            <state>available</state>
+            <cidrBlock>192.168.0.0/16</cidrBlock>
+            <cidrBlockAssociationSet>
+                <item>
+                    <cidrBlock>192.168.0.0/16</cidrBlock>
+                    <associationId>vpc-cidr-assoc-0644c039eb95cd5a9</associationId>
+                    <cidrBlockState>
+                        <state>associated</state>
+                    </cidrBlockState>
+                </item>
+            </cidrBlockAssociationSet>
+            <dhcpOptionsId>dopt-076474cda98099046</dhcpOptionsId>
+            <tagSet>
+                <item>
+                    <key>Name</key>
+                    <value>Vpc-Terraform</value>
+                </item>
+            </tagSet>
+            <instanceTenancy>default</instanceTenancy>
+            <isDefault>false</isDefault>
+            <blockPublicAccessStates>
+                <internetGatewayBlockMode>off</internetGatewayBlockMode>
+            </blockPublicAccessStates>
+        </item>
+    </vpcSet>
+</DescribeVpcsResponse>
+" aws.region=us-east-1 http.response.header.server=AmazonEC2 http.response_content_length=1314 @module=aws rpc.method=DescribeVpcs rpc.system=aws-api tf_aws.sdk=aws-sdk-go-v2 tf_aws.signing_region= tf_resource_type=aws_vpc http.duration=1673 http.response.header.cache_control="no-cache, no-store" timestamp=2025-10-20T18:47:16.844+0530
+2025-10-20T18:47:16.847+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: rpc.method=DescribeVpcAttribute tf_provider_addr=registry.terraform.io/hashicorp/aws http.request.body="Action=DescribeVpcAttribute&Attribute=enableDnsHostnames&Version=2016-11-15&VpcId=vpc-05e83612eecfc1d47
+" http.request.header.x_amz_date=20251020T131716Z http.request_content_length=103 http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/ec2#1.257.0 m/n" rpc.service=EC2 aws.region=us-east-1 http.request.header.amz_sdk_invocation_id=bdc50943-1dc3-426f-84d7-b37f38b2d035 http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" http.url=https://ec2.us-east-1.amazonaws.com/ @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 http.request.header.amz_sdk_request="attempt=1; max=25" rpc.system=aws-api tf_aws.signing_region= tf_resource_type=aws_vpc tf_rpc=ReadResource net.peer.name=ec2.us-east-1.amazonaws.com tf_aws.sdk=aws-sdk-go-v2 tf_req_id=9be4aab9-3dde-2f4c-36e3-f1b435e651d8 @module=aws http.method=POST http.request.header.content_type=application/x-www-form-urlencoded tf_mux_provider=*schema.GRPCProviderServer timestamp=2025-10-20T18:47:16.847+0530
+2025-10-20T18:47:17.245+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: tf_rpc=ReadResource http.duration=397 http.response.header.strict_transport_security="max-age=31536000; includeSubDomains" http.response.header.x_amzn_requestid=d59d81cc-9690-40b2-8728-ff2aaa94a6ba tf_req_id=9be4aab9-3dde-2f4c-36e3-f1b435e651d8 tf_resource_type=aws_vpc http.response.body="<?xml version="1.0" encoding="UTF-8"?>
+<DescribeVpcAttributeResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
+    <requestId>d59d81cc-9690-40b2-8728-ff2aaa94a6ba</requestId>
+    <vpcId>vpc-05e83612eecfc1d47</vpcId>
+    <enableDnsHostnames>
+        <value>true</value>
+    </enableDnsHostnames>
+</DescribeVpcAttributeResponse>
+" rpc.system=aws-api http.response_content_length=335 rpc.service=EC2 tf_mux_provider=*schema.GRPCProviderServer @module=aws http.response.header.cache_control="no-cache, no-store" http.response.header.content_type=text/xml;charset=UTF-8 http.response.header.date="Mon, 20 Oct 2025 13:17:17 GMT" http.response.header.server=AmazonEC2 tf_provider_addr=registry.terraform.io/hashicorp/aws rpc.method=DescribeVpcAttribute tf_aws.sdk=aws-sdk-go-v2 tf_aws.signing_region= @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 aws.region=us-east-1 http.status_code=200 timestamp=2025-10-20T18:47:17.244+0530
+2025-10-20T18:47:17.246+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: http.request.header.amz_sdk_request="attempt=1; max=25" net.peer.name=ec2.us-east-1.amazonaws.com @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 http.method=POST http.request.header.x_amz_date=20251020T131717Z http.request.body="Action=DescribeVpcAttribute&Attribute=enableDnsSupport&Version=2016-11-15&VpcId=vpc-05e83612eecfc1d47
+" tf_req_id=9be4aab9-3dde-2f4c-36e3-f1b435e651d8 rpc.method=DescribeVpcAttribute http.request.header.amz_sdk_invocation_id=331e582c-bc19-44df-9b26-a795d9dabe19 http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" http.request.header.content_type=application/x-www-form-urlencoded tf_aws.sdk=aws-sdk-go-v2 tf_provider_addr=registry.terraform.io/hashicorp/aws tf_resource_type=aws_vpc aws.region=us-east-1 http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/ec2#1.257.0 m/n" rpc.service=EC2 rpc.system=aws-api tf_aws.signing_region= http.url=https://ec2.us-east-1.amazonaws.com/ tf_mux_provider=*schema.GRPCProviderServer @module=aws http.request_content_length=101 tf_rpc=ReadResource timestamp=2025-10-20T18:47:17.246+0530
+2025-10-20T18:47:17.598+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: http.duration=352 http.response.header.server=AmazonEC2 http.response_content_length=331 rpc.service=EC2 rpc.system=aws-api tf_mux_provider=*schema.GRPCProviderServer tf_provider_addr=registry.terraform.io/hashicorp/aws @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 @module=aws http.response.body="<?xml version="1.0" encoding="UTF-8"?>
+<DescribeVpcAttributeResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
+    <requestId>582c9364-8f65-42cb-a361-7211a911e65b</requestId>
+    <vpcId>vpc-05e83612eecfc1d47</vpcId>
+    <enableDnsSupport>
+        <value>true</value>
+    </enableDnsSupport>
+</DescribeVpcAttributeResponse>
+" http.response.header.date="Mon, 20 Oct 2025 13:17:17 GMT" http.response.header.strict_transport_security="max-age=31536000; includeSubDomains" http.status_code=200 rpc.method=DescribeVpcAttribute aws.region=us-east-1 http.response.header.content_type=text/xml;charset=UTF-8 http.response.header.x_amzn_requestid=582c9364-8f65-42cb-a361-7211a911e65b tf_aws.signing_region= tf_resource_type=aws_vpc http.response.header.cache_control="no-cache, no-store" tf_aws.sdk=aws-sdk-go-v2 tf_req_id=9be4aab9-3dde-2f4c-36e3-f1b435e651d8 tf_rpc=ReadResource timestamp=2025-10-20T18:47:17.598+0530
+2025-10-20T18:47:17.599+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: http.request.body="Action=DescribeVpcAttribute&Attribute=enableNetworkAddressUsageMetrics&Version=2016-11-15&VpcId=vpc-05e83612eecfc1d47
+" net.peer.name=ec2.us-east-1.amazonaws.com tf_resource_type=aws_vpc @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 http.request.header.amz_sdk_request="attempt=1; max=25" http.request.header.content_type=application/x-www-form-urlencoded http.request_content_length=117 http.url=https://ec2.us-east-1.amazonaws.com/ http.request.header.amz_sdk_invocation_id=52b03900-5c84-4807-837b-9fff1786e457 rpc.service=EC2 http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" tf_aws.sdk=aws-sdk-go-v2 http.method=POST tf_mux_provider=*schema.GRPCProviderServer http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/ec2#1.257.0 m/n" rpc.method=DescribeVpcAttribute rpc.system=aws-api tf_aws.signing_region= tf_rpc=ReadResource @module=aws aws.region=us-east-1 http.request.header.x_amz_date=20251020T131717Z tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=9be4aab9-3dde-2f4c-36e3-f1b435e651d8 timestamp=2025-10-20T18:47:17.599+0530
+2025-10-20T18:47:17.962+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: http.status_code=200 rpc.system=aws-api tf_mux_provider=*schema.GRPCProviderServer tf_req_id=9be4aab9-3dde-2f4c-36e3-f1b435e651d8 tf_rpc=ReadResource http.response.body="<?xml version="1.0" encoding="UTF-8"?>
+<DescribeVpcAttributeResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
+    <requestId>79d93a9c-7c4f-4fb7-abe6-6c66f1022f31</requestId>
+    <vpcId>vpc-05e83612eecfc1d47</vpcId>
+    <enableNetworkAddressUsageMetrics>
+        <value>false</value>
+    </enableNetworkAddressUsageMetrics>
+</DescribeVpcAttributeResponse>
+" http.response.header.server=AmazonEC2 http.response.header.strict_transport_security="max-age=31536000; includeSubDomains" http.response.header.x_amzn_requestid=79d93a9c-7c4f-4fb7-abe6-6c66f1022f31 tf_aws.sdk=aws-sdk-go-v2 http.response.header.content_type=text/xml;charset=UTF-8 http.response.header.date="Mon, 20 Oct 2025 13:17:17 GMT" http.response_content_length=364 rpc.method=DescribeVpcAttribute tf_provider_addr=registry.terraform.io/hashicorp/aws @module=aws http.duration=361 http.response.header.cache_control="no-cache, no-store" tf_aws.signing_region= tf_resource_type=aws_vpc @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 aws.region=us-east-1 rpc.service=EC2 timestamp=2025-10-20T18:47:17.961+0530
+2025-10-20T18:47:17.963+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: http.request.header.content_type=application/x-www-form-urlencoded net.peer.name=ec2.us-east-1.amazonaws.com tf_provider_addr=registry.terraform.io/hashicorp/aws @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" rpc.method=DescribeNetworkAcls tf_aws.sdk=aws-sdk-go-v2 tf_resource_type=aws_vpc http.method=POST http.request.header.x_amz_date=20251020T131717Z http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/ec2#1.257.0 m/C,n" rpc.system=aws-api http.request.body="Action=DescribeNetworkAcls&Filter.1.Name=default&Filter.1.Value.1=true&Filter.2.Name=vpc-id&Filter.2.Value.1=vpc-05e83612eecfc1d47&Version=2016-11-15
+" tf_aws.signing_region= http.request.header.amz_sdk_request="attempt=1; max=25" http.request_content_length=149 http.request.header.amz_sdk_invocation_id=e1b0b143-b88d-4676-a172-e25109f7dbac http.url=https://ec2.us-east-1.amazonaws.com/ aws.region=us-east-1 @module=aws rpc.service=EC2 tf_req_id=9be4aab9-3dde-2f4c-36e3-f1b435e651d8 tf_rpc=ReadResource tf_mux_provider=*schema.GRPCProviderServer timestamp=2025-10-20T18:47:17.963+0530
+2025-10-20T18:47:18.312+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: http.response.header.content_type=text/xml;charset=UTF-8 http.response.header.server=AmazonEC2 aws.region=us-east-1 http.duration=348 http.response.header.date="Mon, 20 Oct 2025 13:17:18 GMT" http.response.header.x_amzn_requestid=681fe011-3267-45df-87d3-be88e43a09ab http.response_content_length=2034 http.status_code=200 tf_mux_provider=*schema.GRPCProviderServer tf_req_id=9be4aab9-3dde-2f4c-36e3-f1b435e651d8 tf_rpc=ReadResource @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 http.response.header.cache_control="no-cache, no-store" http.response.header.strict_transport_security="max-age=31536000; includeSubDomains" rpc.method=DescribeNetworkAcls rpc.system=aws-api tf_provider_addr=registry.terraform.io/hashicorp/aws @module=aws http.response.body="<?xml version="1.0" encoding="UTF-8"?>
+<DescribeNetworkAclsResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
+    <requestId>681fe011-3267-45df-87d3-be88e43a09ab</requestId>
+    <networkAclSet>
+        <item>
+            <networkAclId>acl-092540fe8e92dd666</networkAclId>
+            <vpcId>vpc-05e83612eecfc1d47</vpcId>
+            <ownerId>418272769062</ownerId>
+            <default>true</default>
+            <entrySet>
+                <item>
+                    <ruleNumber>100</ruleNumber>
+                    <protocol>-1</protocol>
+                    <ruleAction>allow</ruleAction>
+                    <egress>true</egress>
+                    <cidrBlock>0.0.0.0/0</cidrBlock>
+                </item>
+                <item>
+                    <ruleNumber>32767</ruleNumber>
+                    <protocol>-1</protocol>
+                    <ruleAction>deny</ruleAction>
+                    <egress>true</egress>
+                    <cidrBlock>0.0.0.0/0</cidrBlock>
+                </item>
+                <item>
+                    <ruleNumber>100</ruleNumber>
+                    <protocol>-1</protocol>
+                    <ruleAction>allow</ruleAction>
+                    <egress>false</egress>
+                    <cidrBlock>0.0.0.0/0</cidrBlock>
+                </item>
+                <item>
+                    <ruleNumber>32767</ruleNumber>
+                    <protocol>-1</protocol>
+                    <ruleAction>deny</ruleAction>
+                    <egress>false</egress>
+                    <cidrBlock>0.0.0.0/0</cidrBlock>
+                </item>
+            </entrySet>
+            <associationSet>
+                <item>
+                    <networkAclAssociationId>aclassoc-0c3a2f571bb1ff627</networkAclAssociationId>
+                    <networkAclId>acl-092540fe8e92dd666</networkAclId>
+                    <subnetId>subnet-048eb9387032917ef</subnetId>
+                </item>
+            </associationSet>
+            <tagSet/>
+        </item>
+    </networkAclSet>
+</DescribeNetworkAclsResponse>
+" rpc.service=EC2 tf_aws.sdk=aws-sdk-go-v2 tf_aws.signing_region= tf_resource_type=aws_vpc timestamp=2025-10-20T18:47:18.311+0530
+2025-10-20T18:47:18.313+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: @module=aws http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/ec2#1.257.0 m/C,n" net.peer.name=ec2.us-east-1.amazonaws.com rpc.service=EC2 http.method=POST http.request.body="Action=DescribeRouteTables&Filter.1.Name=association.main&Filter.1.Value.1=true&Filter.2.Name=vpc-id&Filter.2.Value.1=vpc-05e83612eecfc1d47&Version=2016-11-15
+" tf_req_id=9be4aab9-3dde-2f4c-36e3-f1b435e651d8 http.request.header.content_type=application/x-www-form-urlencoded http.request_content_length=158 rpc.system=aws-api tf_aws.signing_region= http.request.header.x_amz_date=20251020T131718Z tf_resource_type=aws_vpc @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 aws.region=us-east-1 rpc.method=DescribeRouteTables http.url=https://ec2.us-east-1.amazonaws.com/ tf_rpc=ReadResource http.request.header.amz_sdk_invocation_id=3adf4e96-ec7c-4180-96cb-0b192abdec8a http.request.header.amz_sdk_request="attempt=1; max=25" http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" tf_aws.sdk=aws-sdk-go-v2 tf_mux_provider=*schema.GRPCProviderServer tf_provider_addr=registry.terraform.io/hashicorp/aws timestamp=2025-10-20T18:47:18.312+0530
+2025-10-20T18:47:18.651+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: tf_aws.signing_region= tf_mux_provider=*schema.GRPCProviderServer http.duration=337 http.response.header.cache_control="no-cache, no-store" http.response_content_length=1256 rpc.method=DescribeRouteTables rpc.service=EC2 rpc.system=aws-api tf_aws.sdk=aws-sdk-go-v2 aws.region=us-east-1 http.response.body="<?xml version="1.0" encoding="UTF-8"?>
+<DescribeRouteTablesResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
+    <requestId>55cae594-71de-47de-b7c1-e2083a6f389c</requestId>
+    <routeTableSet>
+        <item>
+            <routeTableId>rtb-0d6c7de57e0709528</routeTableId>
+            <vpcId>vpc-05e83612eecfc1d47</vpcId>
+            <ownerId>418272769062</ownerId>
+            <routeSet>
+                <item>
+                    <destinationCidrBlock>192.168.0.0/16</destinationCidrBlock>
+                    <gatewayId>local</gatewayId>
+                    <state>active</state>
+                    <origin>CreateRouteTable</origin>
+                </item>
+            </routeSet>
+            <associationSet>
+                <item>
+                    <routeTableAssociationId>rtbassoc-033f9a28f62a2dca3</routeTableAssociationId>
+                    <routeTableId>rtb-0d6c7de57e0709528</routeTableId>
+                    <main>true</main>
+                    <associationState>
+                        <state>associated</state>
+                    </associationState>
+                </item>
+            </associationSet>
+            <propagatingVgwSet/>
+            <tagSet/>
+        </item>
+    </routeTableSet>
+</DescribeRouteTablesResponse>
+" http.response.header.content_type=text/xml;charset=UTF-8 tf_resource_type=aws_vpc tf_rpc=ReadResource http.status_code=200 tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=9be4aab9-3dde-2f4c-36e3-f1b435e651d8 @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 @module=aws http.response.header.server=AmazonEC2 http.response.header.strict_transport_security="max-age=31536000; includeSubDomains" http.response.header.date="Mon, 20 Oct 2025 13:17:18 GMT" http.response.header.x_amzn_requestid=55cae594-71de-47de-b7c1-e2083a6f389c timestamp=2025-10-20T18:47:18.650+0530
+2025-10-20T18:47:18.652+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: http.request.header.amz_sdk_request="attempt=1; max=25" http.request.header.x_amz_date=20251020T131718Z http.url=https://ec2.us-east-1.amazonaws.com/ http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/ec2#1.257.0 m/C,n" tf_aws.sdk=aws-sdk-go-v2 aws.region=us-east-1 tf_resource_type=aws_vpc http.request.header.amz_sdk_invocation_id=e4c75a40-5b5c-45a4-89fe-abdde9a98e03 rpc.method=DescribeSecurityGroups http.request.body="Action=DescribeSecurityGroups&Filter.1.Name=group-name&Filter.1.Value.1=default&Filter.2.Name=vpc-id&Filter.2.Value.1=vpc-05e83612eecfc1d47&Version=2016-11-15
+" rpc.service=EC2 tf_aws.signing_region= net.peer.name=ec2.us-east-1.amazonaws.com rpc.system=aws-api http.method=POST http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" tf_rpc=ReadResource @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 @module=aws tf_provider_addr=registry.terraform.io/hashicorp/aws http.request.header.content_type=application/x-www-form-urlencoded http.request_content_length=158 tf_mux_provider=*schema.GRPCProviderServer tf_req_id=9be4aab9-3dde-2f4c-36e3-f1b435e651d8 timestamp=2025-10-20T18:47:18.652+0530
+2025-10-20T18:47:19.076+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 http.duration=422 http.response.body="<?xml version="1.0" encoding="UTF-8"?>
+<DescribeSecurityGroupsResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
+    <requestId>2dea28ef-447c-4f71-ae1a-96135d1dce1f</requestId>
+    <securityGroupInfo>
+        <item>
+            <ownerId>418272769062</ownerId>
+            <groupId>sg-0ac4bba47cddf2bf6</groupId>
+            <groupName>default</groupName>
+            <groupDescription>default VPC security group</groupDescription>
+            <vpcId>vpc-05e83612eecfc1d47</vpcId>
+            <ipPermissions>
+                <item>
+                    <ipProtocol>-1</ipProtocol>
+                    <groups>
+                        <item>
+                            <userId>418272769062</userId>
+                            <groupId>sg-0ac4bba47cddf2bf6</groupId>
+                        </item>
+                    </groups>
+                    <ipRanges/>
+                    <ipv6Ranges/>
+                    <prefixListIds/>
+                </item>
+            </ipPermissions>
+            <ipPermissionsEgress>
+                <item>
+                    <ipProtocol>-1</ipProtocol>
+                    <groups/>
+                    <ipRanges>
+                        <item>
+                            <cidrIp>0.0.0.0/0</cidrIp>
+                        </item>
+                    </ipRanges>
+                    <ipv6Ranges/>
+                    <prefixListIds/>
+                </item>
+            </ipPermissionsEgress>
+            <securityGroupArn>arn:aws:ec2:us-east-1:418272769062:security-group/sg-0ac4bba47cddf2bf6</securityGroupArn>
+        </item>
+    </securityGroupInfo>
+</DescribeSecurityGroupsResponse>
+" http.response.header.date="Mon, 20 Oct 2025 13:17:19 GMT" tf_resource_type=aws_vpc http.response_content_length=1631 rpc.service=EC2 tf_rpc=ReadResource rpc.system=aws-api tf_aws.signing_region= aws.region=us-east-1 http.response.header.content_type=text/xml;charset=UTF-8 http.response.header.server=AmazonEC2 http.response.header.strict_transport_security="max-age=31536000; includeSubDomains" rpc.method=DescribeSecurityGroups tf_mux_provider=*schema.GRPCProviderServer tf_req_id=9be4aab9-3dde-2f4c-36e3-f1b435e651d8 @module=aws http.response.header.cache_control="no-cache, no-store" http.response.header.x_amzn_requestid=2dea28ef-447c-4f71-ae1a-96135d1dce1f http.status_code=200 tf_aws.sdk=aws-sdk-go-v2 tf_provider_addr=registry.terraform.io/hashicorp/aws timestamp=2025-10-20T18:47:19.075+0530
+2025-10-20T18:47:19.083+0530 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_vpc.Vpc-Terraform, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .enable_dns_support: planned value cty.True for a non-computed attribute
+      - .instance_tenancy: planned value cty.StringVal("default") for a non-computed attribute
+      - .ipv6_ipam_pool_id: planned value cty.StringVal("") for a non-computed attribute
+      - .ipv6_netmask_length: planned value cty.NumberIntVal(0) for a non-computed attribute
+      - .assign_generated_ipv6_cidr_block: planned value cty.False for a non-computed attribute
+2025-10-20T18:47:19.084+0530 [DEBUG] ReferenceTransformer: "aws_internet_gateway.Igw-Terraform" references: []
+2025-10-20T18:47:19.084+0530 [INFO]  ReferenceTransformer: reference not found: "var.azs"
+2025-10-20T18:47:19.084+0530 [INFO]  ReferenceTransformer: reference not found: "var.subnet_cidr_block"
+2025-10-20T18:47:19.084+0530 [DEBUG] ReferenceTransformer: "aws_subnet.Subnet-Public-Terraform" references: []
+2025-10-20T18:47:19.085+0530 [INFO]  ReferenceTransformer: reference not found: "var.ingress_to_port"
+2025-10-20T18:47:19.085+0530 [INFO]  ReferenceTransformer: reference not found: "var.ingress_from_port"
+2025-10-20T18:47:19.085+0530 [DEBUG] ReferenceTransformer: "aws_security_group.allow_all" references: []
+[0m[1maws_internet_gateway.Igw-Terraform: Refreshing state... [id=igw-0ea2b77a185bdcd5e][0m
+[0m[1maws_subnet.Subnet-Public-Terraform: Refreshing state... [id=subnet-048eb9387032917ef][0m
+[0m[1maws_security_group.allow_all: Refreshing state... [id=sg-0324b1c6417beae3e][0m
+2025-10-20T18:47:19.087+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: tf_req_id=7174b6ce-a27c-956c-7ccb-e0aed2a4bc6f http.request.header.amz_sdk_request="attempt=1; max=25" http.url=https://ec2.us-east-1.amazonaws.com/ http.request.header.x_amz_date=20251020T131719Z tf_aws.sdk=aws-sdk-go-v2 http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/ec2#1.257.0 m/C,n" tf_resource_type=aws_internet_gateway http.request.body="Action=DescribeInternetGateways&InternetGatewayId.1=igw-0ea2b77a185bdcd5e&Version=2016-11-15
+" tf_mux_provider=*schema.GRPCProviderServer rpc.system=aws-api http.request.header.content_type=application/x-www-form-urlencoded tf_rpc=ReadResource @module=aws aws.region=us-east-1 tf_provider_addr=registry.terraform.io/hashicorp/aws http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" http.request_content_length=92 net.peer.name=ec2.us-east-1.amazonaws.com rpc.method=DescribeInternetGateways rpc.service=EC2 tf_aws.signing_region= @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 http.method=POST http.request.header.amz_sdk_invocation_id=9d27f9df-f31f-41a1-a12a-1083b236f889 timestamp=2025-10-20T18:47:19.087+0530
+2025-10-20T18:47:19.088+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: http.request.header.x_amz_date=20251020T131719Z tf_mux_provider=*schema.GRPCProviderServer tf_resource_type=aws_subnet tf_rpc=ReadResource @module=aws http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" http.url=https://ec2.us-east-1.amazonaws.com/ tf_aws.signing_region= aws.region=us-east-1 rpc.system=aws-api tf_provider_addr=registry.terraform.io/hashicorp/aws @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 http.request.header.content_type=application/x-www-form-urlencoded rpc.service=EC2 http.request.body="Action=DescribeSubnets&SubnetId.1=subnet-048eb9387032917ef&Version=2016-11-15
+" http.request_content_length=77 rpc.method=DescribeSubnets http.method=POST http.request.header.amz_sdk_request="attempt=1; max=25" http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/ec2#1.257.0 m/C,n" net.peer.name=ec2.us-east-1.amazonaws.com http.request.header.amz_sdk_invocation_id=942fc4c8-0483-4bd4-93c9-2898499e748d tf_aws.sdk=aws-sdk-go-v2 tf_req_id=dd6cc8e5-7434-712e-b761-c2e1e9c8af78 timestamp=2025-10-20T18:47:19.088+0530
+2025-10-20T18:47:19.089+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: http.method=POST @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 aws.region=us-east-1 rpc.method=DescribeSecurityGroups tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=5c243a7b-d244-f485-dd23-f214e3c57874 tf_mux_provider=*schema.GRPCProviderServer tf_resource_type=aws_security_group http.request.body="Action=DescribeSecurityGroups&GroupId.1=sg-0324b1c6417beae3e&Version=2016-11-15
+" http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" http.request.header.x_amz_date=20251020T131719Z rpc.service=EC2 tf_rpc=ReadResource http.request.header.amz_sdk_invocation_id=a55e6b3c-20e2-422f-a308-ad7feb9a0bf6 http.request.header.content_type=application/x-www-form-urlencoded tf_aws.sdk=aws-sdk-go-v2 rpc.system=aws-api tf_aws.signing_region= @module=aws http.request.header.amz_sdk_request="attempt=1; max=25" http.url=https://ec2.us-east-1.amazonaws.com/ http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/ec2#1.257.0 m/C,n" http.request_content_length=79 net.peer.name=ec2.us-east-1.amazonaws.com timestamp=2025-10-20T18:47:19.089+0530
+2025-10-20T18:47:19.434+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: rpc.system=aws-api tf_aws.sdk=aws-sdk-go-v2 tf_resource_type=aws_internet_gateway @module=aws http.response.header.cache_control="no-cache, no-store" http.response.header.content_type=text/xml;charset=UTF-8 rpc.method=DescribeInternetGateways rpc.service=EC2 tf_aws.signing_region= aws.region=us-east-1 http.response.header.date="Mon, 20 Oct 2025 13:17:19 GMT" http.response_content_length=802 http.status_code=200 tf_mux_provider=*schema.GRPCProviderServer tf_req_id=7174b6ce-a27c-956c-7ccb-e0aed2a4bc6f tf_rpc=ReadResource @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 http.duration=346 http.response.body="<?xml version="1.0" encoding="UTF-8"?>
+<DescribeInternetGatewaysResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
+    <requestId>92fd918d-f991-4557-a7db-fa38b1da4ea5</requestId>
+    <internetGatewaySet>
+        <item>
+            <internetGatewayId>igw-0ea2b77a185bdcd5e</internetGatewayId>
+            <ownerId>418272769062</ownerId>
+            <attachmentSet>
+                <item>
+                    <vpcId>vpc-05e83612eecfc1d47</vpcId>
+                    <state>available</state>
+                </item>
+            </attachmentSet>
+            <tagSet>
+                <item>
+                    <key>Name</key>
+                    <value>Igw-Terraform</value>
+                </item>
+            </tagSet>
+        </item>
+    </internetGatewaySet>
+</DescribeInternetGatewaysResponse>
+" tf_provider_addr=registry.terraform.io/hashicorp/aws http.response.header.server=AmazonEC2 http.response.header.strict_transport_security="max-age=31536000; includeSubDomains" http.response.header.x_amzn_requestid=92fd918d-f991-4557-a7db-fa38b1da4ea5 timestamp=2025-10-20T18:47:19.434+0530
+2025-10-20T18:47:19.439+0530 [INFO]  ReferenceTransformer: reference not found: "var.rt_cidr_block"
+2025-10-20T18:47:19.439+0530 [DEBUG] ReferenceTransformer: "aws_route_table.rt-Terraform" references: []
+[0m[1maws_route_table.rt-Terraform: Refreshing state... [id=rtb-0b94a5a6e337bf969][0m
+2025-10-20T18:47:19.444+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" tf_aws.sdk=aws-sdk-go-v2 tf_req_id=6181901d-ca94-6453-5e55-0fe7e9259672 http.request.header.amz_sdk_request="attempt=1; max=25" http.request.header.amz_sdk_invocation_id=9a0d62e9-6914-4d6a-a830-ad2f0e32df0b http.request.header.x_amz_date=20251020T131719Z http.request_content_length=82 http.url=https://ec2.us-east-1.amazonaws.com/ tf_resource_type=aws_route_table @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 http.request.body="Action=DescribeRouteTables&RouteTableId.1=rtb-0b94a5a6e337bf969&Version=2016-11-15
+" rpc.system=aws-api http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/ec2#1.257.0 m/C,n" net.peer.name=ec2.us-east-1.amazonaws.com rpc.service=EC2 http.request.header.content_type=application/x-www-form-urlencoded tf_aws.signing_region= @module=aws tf_provider_addr=registry.terraform.io/hashicorp/aws tf_mux_provider=*schema.GRPCProviderServer tf_rpc=ReadResource aws.region=us-east-1 http.method=POST rpc.method=DescribeRouteTables timestamp=2025-10-20T18:47:19.444+0530
+2025-10-20T18:47:19.820+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: @module=aws http.response.header.cache_control="no-cache, no-store" http.response.header.content_type=text/xml;charset=UTF-8 http.response.header.date="Mon, 20 Oct 2025 13:17:19 GMT" tf_aws.sdk=aws-sdk-go-v2 tf_aws.signing_region= tf_resource_type=aws_subnet @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 aws.region=us-east-1 http.duration=731 http.response.header.server=AmazonEC2 http.response_content_length=1652 http.status_code=200 tf_mux_provider=*schema.GRPCProviderServer rpc.method=DescribeSubnets rpc.service=EC2 rpc.system=aws-api tf_req_id=dd6cc8e5-7434-712e-b761-c2e1e9c8af78 tf_rpc=ReadResource http.response.body="<?xml version="1.0" encoding="UTF-8"?>
+<DescribeSubnetsResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
+    <requestId>98d37128-1ea8-46bc-8992-7d835835e90d</requestId>
+    <subnetSet>
+        <item>
+            <subnetId>subnet-048eb9387032917ef</subnetId>
+            <subnetArn>arn:aws:ec2:us-east-1:418272769062:subnet/subnet-048eb9387032917ef</subnetArn>
+            <state>available</state>
+            <ownerId>418272769062</ownerId>
+            <vpcId>vpc-05e83612eecfc1d47</vpcId>
+            <cidrBlock>192.168.1.0/24</cidrBlock>
+            <ipv6CidrBlockAssociationSet/>
+            <availableIpAddressCount>251</availableIpAddressCount>
+            <availabilityZone>us-east-1b</availabilityZone>
+            <availabilityZoneId>use1-az2</availabilityZoneId>
+            <defaultForAz>false</defaultForAz>
+            <mapPublicIpOnLaunch>false</mapPublicIpOnLaunch>
+            <assignIpv6AddressOnCreation>false</assignIpv6AddressOnCreation>
+            <mapCustomerOwnedIpOnLaunch>false</mapCustomerOwnedIpOnLaunch>
+            <privateDnsNameOptionsOnLaunch>
+                <hostnameType>ip-name</hostnameType>
+                <enableResourceNameDnsARecord>false</enableResourceNameDnsARecord>
+                <enableResourceNameDnsAAAARecord>false</enableResourceNameDnsAAAARecord>
+            </privateDnsNameOptionsOnLaunch>
+            <ipv6Native>false</ipv6Native>
+            <enableDns64>false</enableDns64>
+            <blockPublicAccessStates>
+                <internetGatewayBlockMode>off</internetGatewayBlockMode>
+            </blockPublicAccessStates>
+        </item>
+    </subnetSet>
+</DescribeSubnetsResponse>
+" http.response.header.strict_transport_security="max-age=31536000; includeSubDomains" http.response.header.x_amzn_requestid=98d37128-1ea8-46bc-8992-7d835835e90d tf_provider_addr=registry.terraform.io/hashicorp/aws timestamp=2025-10-20T18:47:19.820+0530
+2025-10-20T18:47:19.830+0530 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_subnet.Subnet-Public-Terraform, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .ipv6_cidr_block: planned value cty.StringVal("") for a non-computed attribute
+      - .ipv6_native: planned value cty.False for a non-computed attribute
+      - .outpost_arn: planned value cty.StringVal("") for a non-computed attribute
+      - .customer_owned_ipv4_pool: planned value cty.StringVal("") for a non-computed attribute
+      - .enable_dns64: planned value cty.False for a non-computed attribute
+      - .enable_lni_at_device_index: planned value cty.NumberIntVal(0) for a non-computed attribute
+      - .enable_resource_name_dns_aaaa_record_on_launch: planned value cty.False for a non-computed attribute
+      - .assign_ipv6_address_on_creation: planned value cty.False for a non-computed attribute
+      - .enable_resource_name_dns_a_record_on_launch: planned value cty.False for a non-computed attribute
+      - .map_public_ip_on_launch: planned value cty.False for a non-computed attribute
+      - .map_customer_owned_ip_on_launch: planned value cty.False for a non-computed attribute
+      - .tags: planned value cty.MapValEmpty(cty.String) for a non-computed attribute
+2025-10-20T18:47:20.165+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: http.response.header.strict_transport_security="max-age=31536000; includeSubDomains" http.response.header.x_amzn_requestid=40437705-022b-4f64-8e7f-ffb74ae2440d http.response_content_length=1563 tf_aws.sdk=aws-sdk-go-v2 tf_mux_provider=*schema.GRPCProviderServer http.response.header.date="Mon, 20 Oct 2025 13:17:20 GMT" http.response.header.server=AmazonEC2 aws.region=us-east-1 http.response.header.content_type=text/xml;charset=UTF-8 tf_req_id=5c243a7b-d244-f485-dd23-f214e3c57874 @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 @module=aws http.response.header.cache_control="no-cache, no-store" http.status_code=200 rpc.method=DescribeSecurityGroups rpc.service=EC2 tf_provider_addr=registry.terraform.io/hashicorp/aws tf_resource_type=aws_security_group http.response.body="<?xml version="1.0" encoding="UTF-8"?>
+<DescribeSecurityGroupsResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
+    <requestId>40437705-022b-4f64-8e7f-ffb74ae2440d</requestId>
+    <securityGroupInfo>
+        <item>
+            <ownerId>418272769062</ownerId>
+            <groupId>sg-0324b1c6417beae3e</groupId>
+            <groupName>allow_all</groupName>
+            <groupDescription>Allow all inbound traffic</groupDescription>
+            <vpcId>vpc-05e83612eecfc1d47</vpcId>
+            <ipPermissions>
+                <item>
+                    <ipProtocol>-1</ipProtocol>
+                    <groups/>
+                    <ipRanges>
+                        <item>
+                            <cidrIp>0.0.0.0/0</cidrIp>
+                        </item>
+                    </ipRanges>
+                    <ipv6Ranges/>
+                    <prefixListIds/>
+                </item>
+            </ipPermissions>
+            <ipPermissionsEgress>
+                <item>
+                    <ipProtocol>-1</ipProtocol>
+                    <groups/>
+                    <ipRanges>
+                        <item>
+                            <cidrIp>0.0.0.0/0</cidrIp>
+                        </item>
+                    </ipRanges>
+                    <ipv6Ranges/>
+                    <prefixListIds/>
+                </item>
+            </ipPermissionsEgress>
+            <securityGroupArn>arn:aws:ec2:us-east-1:418272769062:security-group/sg-0324b1c6417beae3e</securityGroupArn>
+        </item>
+    </securityGroupInfo>
+</DescribeSecurityGroupsResponse>
+" http.duration=1075 rpc.system=aws-api tf_aws.signing_region= tf_rpc=ReadResource timestamp=2025-10-20T18:47:20.164+0530
+2025-10-20T18:47:20.173+0530 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_security_group.allow_all, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .revoke_rules_on_delete: planned value cty.False for a non-computed attribute
+      - .tags: planned value cty.MapValEmpty(cty.String) for a non-computed attribute
+2025-10-20T18:47:20.173+0530 [DEBUG] Resource instance state not found for node "aws_instance.web-1", instance aws_instance.web-1
+2025-10-20T18:47:20.174+0530 [INFO]  ReferenceTransformer: reference not found: "var.azs"
+2025-10-20T18:47:20.174+0530 [INFO]  ReferenceTransformer: reference not found: "terraform.workspace"
+2025-10-20T18:47:20.174+0530 [INFO]  ReferenceTransformer: reference not found: "var.amis"
+2025-10-20T18:47:20.174+0530 [INFO]  ReferenceTransformer: reference not found: "var.region"
+2025-10-20T18:47:20.174+0530 [INFO]  ReferenceTransformer: reference not found: "terraform.workspace"
+2025-10-20T18:47:20.174+0530 [INFO]  ReferenceTransformer: reference not found: "var.key_name"
+2025-10-20T18:47:20.174+0530 [INFO]  ReferenceTransformer: reference not found: "var.instance_type"
+2025-10-20T18:47:20.174+0530 [INFO]  ReferenceTransformer: reference not found: "terraform.workspace"
+2025-10-20T18:47:20.174+0530 [DEBUG] ReferenceTransformer: "aws_instance.web-1" references: []
+2025-10-20T18:47:20.174+0530 [DEBUG] refresh: aws_instance.web-1: no state, so not refreshing
+2025-10-20T18:47:20.183+0530 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_instance.web-1, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .source_dest_check: planned value cty.True for a non-computed attribute
+      - .get_password_data: planned value cty.False for a non-computed attribute
+      - .user_data_replace_on_change: planned value cty.False for a non-computed attribute
+      - .force_destroy: planned value cty.False for a non-computed attribute
+      - .capacity_reservation_specification: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .cpu_options: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .enclave_options: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .ephemeral_block_device: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .instance_market_options: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .root_block_device: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .private_dns_name_options: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .primary_network_interface: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .ebs_block_device: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .maintenance_options: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .metadata_options: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .network_interface: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+2025-10-20T18:47:20.518+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: @module=aws http.response.header.server=AmazonEC2 http.response.header.strict_transport_security="max-age=31536000; includeSubDomains" rpc.method=DescribeRouteTables rpc.system=aws-api http.response.header.cache_control="no-cache, no-store" http.response.header.date="Mon, 20 Oct 2025 13:17:20 GMT" http.response_content_length=1753 tf_mux_provider=*schema.GRPCProviderServer http.response.header.content_type=text/xml;charset=UTF-8 rpc.service=EC2 tf_rpc=ReadResource tf_aws.sdk=aws-sdk-go-v2 @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 aws.region=us-east-1 http.duration=1072 http.response.body="<?xml version="1.0" encoding="UTF-8"?>
+<DescribeRouteTablesResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
+    <requestId>539095c0-c83d-43c4-a0e6-ad0f5c774624</requestId>
+    <routeTableSet>
+        <item>
+            <routeTableId>rtb-0b94a5a6e337bf969</routeTableId>
+            <vpcId>vpc-05e83612eecfc1d47</vpcId>
+            <ownerId>418272769062</ownerId>
+            <routeSet>
+                <item>
+                    <destinationCidrBlock>192.168.0.0/16</destinationCidrBlock>
+                    <gatewayId>local</gatewayId>
+                    <state>active</state>
+                    <origin>CreateRouteTable</origin>
+                </item>
+                <item>
+                    <destinationCidrBlock>0.0.0.0/0</destinationCidrBlock>
+                    <gatewayId>igw-0ea2b77a185bdcd5e</gatewayId>
+                    <state>active</state>
+                    <origin>CreateRoute</origin>
+                </item>
+            </routeSet>
+            <associationSet>
+                <item>
+                    <routeTableAssociationId>rtbassoc-0825c1f1a3bcc0dd6</routeTableAssociationId>
+                    <routeTableId>rtb-0b94a5a6e337bf969</routeTableId>
+                    <subnetId>subnet-048eb9387032917ef</subnetId>
+                    <main>false</main>
+                    <associationState>
+                        <state>associated</state>
+                    </associationState>
+                </item>
+            </associationSet>
+            <propagatingVgwSet/>
+            <tagSet>
+                <item>
+                    <key>Name</key>
+                    <value>rt-Terraform</value>
+                </item>
+            </tagSet>
+        </item>
+    </routeTableSet>
+</DescribeRouteTablesResponse>
+" http.response.header.x_amzn_requestid=539095c0-c83d-43c4-a0e6-ad0f5c774624 http.status_code=200 tf_aws.signing_region= tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=6181901d-ca94-6453-5e55-0fe7e9259672 tf_resource_type=aws_route_table timestamp=2025-10-20T18:47:20.517+0530
+2025-10-20T18:47:20.528+0530 [DEBUG] ReferenceTransformer: "aws_route_table_association.rta-Public-Terraform" references: []
+[0m[1maws_route_table_association.rta-Public-Terraform: Refreshing state... [id=rtbassoc-0825c1f1a3bcc0dd6][0m
+2025-10-20T18:47:20.532+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: http.request.header.amz_sdk_invocation_id=b9100024-a63f-45ef-a5b9-92971f6f936a http.request.header.x_amz_date=20251020T131720Z tf_mux_provider=*schema.GRPCProviderServer http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" http.request.header.content_type=application/x-www-form-urlencoded net.peer.name=ec2.us-east-1.amazonaws.com rpc.system=aws-api tf_req_id=c82cf595-ceb5-4400-e63a-8b3932104051 tf_rpc=ReadResource rpc.method=DescribeRouteTables aws.region=us-east-1 http.request_content_length=142 rpc.service=EC2 tf_aws.signing_region= @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 http.method=POST http.url=https://ec2.us-east-1.amazonaws.com/ tf_provider_addr=registry.terraform.io/hashicorp/aws http.request.header.amz_sdk_request="attempt=1; max=25" http.request.body="Action=DescribeRouteTables&Filter.1.Name=association.route-table-association-id&Filter.1.Value.1=rtbassoc-0825c1f1a3bcc0dd6&Version=2016-11-15
+" http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/ec2#1.257.0 m/C,n" tf_resource_type=aws_route_table_association @module=aws tf_aws.sdk=aws-sdk-go-v2 timestamp=2025-10-20T18:47:20.532+0530
+2025-10-20T18:47:20.870+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: http.response.body="<?xml version="1.0" encoding="UTF-8"?>
+<DescribeRouteTablesResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
+    <requestId>b441cee8-efc3-4dea-96bf-c959de681864</requestId>
+    <routeTableSet>
+        <item>
+            <routeTableId>rtb-0b94a5a6e337bf969</routeTableId>
+            <vpcId>vpc-05e83612eecfc1d47</vpcId>
+            <ownerId>418272769062</ownerId>
+            <routeSet>
+                <item>
+                    <destinationCidrBlock>192.168.0.0/16</destinationCidrBlock>
+                    <gatewayId>local</gatewayId>
+                    <state>active</state>
+                    <origin>CreateRouteTable</origin>
+                </item>
+                <item>
+                    <destinationCidrBlock>0.0.0.0/0</destinationCidrBlock>
+                    <gatewayId>igw-0ea2b77a185bdcd5e</gatewayId>
+                    <state>active</state>
+                    <origin>CreateRoute</origin>
+                </item>
+            </routeSet>
+            <associationSet>
+                <item>
+                    <routeTableAssociationId>rtbassoc-0825c1f1a3bcc0dd6</routeTableAssociationId>
+                    <routeTableId>rtb-0b94a5a6e337bf969</routeTableId>
+                    <subnetId>subnet-048eb9387032917ef</subnetId>
+                    <main>false</main>
+                    <associationState>
+                        <state>associated</state>
+                    </associationState>
+                </item>
+            </associationSet>
+            <propagatingVgwSet/>
+            <tagSet>
+                <item>
+                    <key>Name</key>
+                    <value>rt-Terraform</value>
+                </item>
+            </tagSet>
+        </item>
+    </routeTableSet>
+</DescribeRouteTablesResponse>
+" http.response.header.server=AmazonEC2 http.response.header.strict_transport_security="max-age=31536000; includeSubDomains" http.status_code=200 tf_provider_addr=registry.terraform.io/hashicorp/aws @module=aws http.response.header.cache_control="no-cache, no-store" http.response.header.content_type=text/xml;charset=UTF-8 http.response.header.x_amzn_requestid=b441cee8-efc3-4dea-96bf-c959de681864 rpc.method=DescribeRouteTables rpc.system=aws-api tf_mux_provider=*schema.GRPCProviderServer tf_req_id=c82cf595-ceb5-4400-e63a-8b3932104051 tf_rpc=ReadResource @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 aws.region=us-east-1 http.duration=337 http.response_content_length=1753 rpc.service=EC2 tf_aws.signing_region= tf_resource_type=aws_route_table_association http.response.header.date="Mon, 20 Oct 2025 13:17:20 GMT" tf_aws.sdk=aws-sdk-go-v2 timestamp=2025-10-20T18:47:20.869+0530
+2025-10-20T18:47:20.875+0530 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_route_table_association.rta-Public-Terraform, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .gateway_id: planned value cty.StringVal("") for a non-computed attribute
+2025-10-20T18:47:20.877+0530 [DEBUG] provider.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+2025-10-20T18:47:20.893+0530 [DEBUG] provider: plugin process exited: path=.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5 pid=1385
+2025-10-20T18:47:20.900+0530 [DEBUG] provider: plugin exited
+2025-10-20T18:47:20.901+0530 [DEBUG] building apply graph to check for errors
+2025-10-20T18:47:20.901+0530 [DEBUG] Resource state not found for node "aws_instance.web-1", instance aws_instance.web-1
+2025-10-20T18:47:20.902+0530 [DEBUG] ProviderTransformer: "aws_internet_gateway.Igw-Terraform (expand)" (*terraform.nodeExpandApplyableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:20.902+0530 [DEBUG] ProviderTransformer: "aws_instance.web-1" (*terraform.NodeApplyableResourceInstance) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:20.902+0530 [DEBUG] ProviderTransformer: "aws_vpc.Vpc-Terraform (expand)" (*terraform.nodeExpandApplyableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:20.902+0530 [DEBUG] ProviderTransformer: "aws_route_table.rt-Terraform (expand)" (*terraform.nodeExpandApplyableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:20.902+0530 [DEBUG] ProviderTransformer: "aws_subnet.Subnet-Public-Terraform (expand)" (*terraform.nodeExpandApplyableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:20.902+0530 [DEBUG] ProviderTransformer: "aws_route_table_association.rta-Public-Terraform (expand)" (*terraform.nodeExpandApplyableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:20.902+0530 [DEBUG] ProviderTransformer: "aws_security_group.allow_all (expand)" (*terraform.nodeExpandApplyableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:20.902+0530 [DEBUG] ProviderTransformer: "aws_instance.web-1 (expand)" (*terraform.nodeExpandApplyableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:20.902+0530 [DEBUG] ReferenceTransformer: "aws_subnet.Subnet-Public-Terraform (expand)" references: []
+2025-10-20T18:47:20.902+0530 [DEBUG] ReferenceTransformer: "var.region" references: []
+2025-10-20T18:47:20.902+0530 [DEBUG] ReferenceTransformer: "var.cidr_block" references: []
+2025-10-20T18:47:20.902+0530 [DEBUG] ReferenceTransformer: "var.instance_type" references: []
+2025-10-20T18:47:20.902+0530 [DEBUG] ReferenceTransformer: "var.rt_cidr_block" references: []
+2025-10-20T18:47:20.902+0530 [DEBUG] ReferenceTransformer: "provider[\"registry.terraform.io/hashicorp/aws\"]" references: [var.region]
+2025-10-20T18:47:20.902+0530 [DEBUG] ReferenceTransformer: "aws_security_group.allow_all (expand)" references: []
+2025-10-20T18:47:20.902+0530 [DEBUG] ReferenceTransformer: "aws_instance.web-1 (expand)" references: []
+2025-10-20T18:47:20.903+0530 [DEBUG] ReferenceTransformer: "aws_internet_gateway.Igw-Terraform (expand)" references: []
+2025-10-20T18:47:20.903+0530 [DEBUG] ReferenceTransformer: "aws_route_table_association.rta-Public-Terraform (expand)" references: []
+2025-10-20T18:47:20.903+0530 [DEBUG] ReferenceTransformer: "var.key_name" references: []
+2025-10-20T18:47:20.903+0530 [DEBUG] ReferenceTransformer: "var.amis" references: []
+2025-10-20T18:47:20.903+0530 [DEBUG] ReferenceTransformer: "var.ingress_to_port" references: []
+2025-10-20T18:47:20.903+0530 [DEBUG] ReferenceTransformer: "var.ec2_associate_public_ip_address" references: []
+2025-10-20T18:47:20.903+0530 [DEBUG] ReferenceTransformer: "var.subnet_cidr_block" references: []
+2025-10-20T18:47:20.903+0530 [INFO]  ReferenceTransformer: reference not found: "terraform.workspace"
+2025-10-20T18:47:20.903+0530 [INFO]  ReferenceTransformer: reference not found: "terraform.workspace"
+2025-10-20T18:47:20.903+0530 [INFO]  ReferenceTransformer: reference not found: "terraform.workspace"
+2025-10-20T18:47:20.903+0530 [DEBUG] ReferenceTransformer: "aws_instance.web-1" references: [var.key_name aws_subnet.Subnet-Public-Terraform (expand) var.instance_type var.azs var.amis var.region aws_security_group.allow_all (expand)]
+2025-10-20T18:47:20.903+0530 [DEBUG] ReferenceTransformer: "aws_vpc.Vpc-Terraform (expand)" references: []
+2025-10-20T18:47:20.903+0530 [DEBUG] ReferenceTransformer: "aws_route_table.rt-Terraform (expand)" references: []
+2025-10-20T18:47:20.903+0530 [DEBUG] ReferenceTransformer: "var.ingress_from_port" references: []
+2025-10-20T18:47:20.903+0530 [DEBUG] ReferenceTransformer: "var.azs" references: []
+2025-10-20T18:47:20.903+0530 [DEBUG] pruneUnusedNodes: aws_vpc.Vpc-Terraform (expand) is no longer needed, removing
+2025-10-20T18:47:20.903+0530 [DEBUG] pruneUnusedNodes: aws_route_table.rt-Terraform (expand) is no longer needed, removing
+2025-10-20T18:47:20.903+0530 [DEBUG] pruneUnusedNodes: aws_route_table_association.rta-Public-Terraform (expand) is no longer needed, removing
+2025-10-20T18:47:20.903+0530 [DEBUG] pruneUnusedNodes: aws_internet_gateway.Igw-Terraform (expand) is no longer needed, removing
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+
+Terraform will perform the following actions:
+
+[1m  # aws_instance.web-1[0m will be created
+[0m  [32m+[0m[0m resource "aws_instance" "web-1" {
+      [32m+[0m[0m ami                                  = "ami-0360c520857e3138f"
+      [32m+[0m[0m arn                                  = (known after apply)
+      [32m+[0m[0m associate_public_ip_address          = true
+      [32m+[0m[0m availability_zone                    = "us-east-1b"
+      [32m+[0m[0m disable_api_stop                     = (known after apply)
+      [32m+[0m[0m disable_api_termination              = (known after apply)
+      [32m+[0m[0m ebs_optimized                        = (known after apply)
+      [32m+[0m[0m enable_primary_ipv6                  = (known after apply)
+      [32m+[0m[0m force_destroy                        = false
+      [32m+[0m[0m get_password_data                    = false
+      [32m+[0m[0m host_id                              = (known after apply)
+      [32m+[0m[0m host_resource_group_arn              = (known after apply)
+      [32m+[0m[0m iam_instance_profile                 = (known after apply)
+      [32m+[0m[0m id                                   = (known after apply)
+      [32m+[0m[0m instance_initiated_shutdown_behavior = (known after apply)
+      [32m+[0m[0m instance_lifecycle                   = (known after apply)
+      [32m+[0m[0m instance_state                       = (known after apply)
+      [32m+[0m[0m instance_type                        = "t2.micro"
+      [32m+[0m[0m ipv6_address_count                   = (known after apply)
+      [32m+[0m[0m ipv6_addresses                       = (known after apply)
+      [32m+[0m[0m key_name                             = "aws-login"
+      [32m+[0m[0m monitoring                           = (known after apply)
+      [32m+[0m[0m outpost_arn                          = (known after apply)
+      [32m+[0m[0m password_data                        = (known after apply)
+      [32m+[0m[0m placement_group                      = (known after apply)
+      [32m+[0m[0m placement_group_id                   = (known after apply)
+      [32m+[0m[0m placement_partition_number           = (known after apply)
+      [32m+[0m[0m primary_network_interface_id         = (known after apply)
+      [32m+[0m[0m private_dns                          = (known after apply)
+      [32m+[0m[0m private_ip                           = (known after apply)
+      [32m+[0m[0m public_dns                           = (known after apply)
+      [32m+[0m[0m public_ip                            = (known after apply)
+      [32m+[0m[0m region                               = "us-east-1"
+      [32m+[0m[0m secondary_private_ips                = (known after apply)
+      [32m+[0m[0m security_groups                      = (known after apply)
+      [32m+[0m[0m source_dest_check                    = true
+      [32m+[0m[0m spot_instance_request_id             = (known after apply)
+      [32m+[0m[0m subnet_id                            = "subnet-048eb9387032917ef"
+      [32m+[0m[0m tags                                 = {
+          [32m+[0m[0m "Name"    = "uat-ec2"
+          [32m+[0m[0m "Project" = "Terraform"
+          [32m+[0m[0m "owner"   = "Sabir"
+        }
+      [32m+[0m[0m tags_all                             = {
+          [32m+[0m[0m "Name"    = "uat-ec2"
+          [32m+[0m[0m "Project" = "Terraform"
+          [32m+[0m[0m "owner"   = "Sabir"
+        }
+      [32m+[0m[0m tenancy                              = (known after apply)
+      [32m+[0m[0m user_data                            = <<-EOT
+            #!/bin/bash
+            	sudo apt-get update
+            	sudo apt-get install -y nginx
+            	echo "<h1>uat-Server-1</h1>" | sudo tee /var/www/html/index.html
+            	sudo systemctl start nginx
+            	sudo systemctl enable nginx
+        EOT
+      [32m+[0m[0m user_data_base64                     = (known after apply)
+      [32m+[0m[0m user_data_replace_on_change          = false
+      [32m+[0m[0m vpc_security_group_ids               = [
+          [32m+[0m[0m "sg-0324b1c6417beae3e",
+        ]
+    }
+
+[1mPlan:[0m 1 to add, 0 to change, 0 to destroy.
+[0m2025-10-20T18:47:20.990+0530 [INFO]  backend/local: apply calling Apply
+2025-10-20T18:47:20.990+0530 [DEBUG] Building and walking apply graph for NormalMode plan
+2025-10-20T18:47:20.990+0530 [DEBUG] Resource state not found for node "aws_instance.web-1", instance aws_instance.web-1
+2025-10-20T18:47:20.990+0530 [DEBUG] ProviderTransformer: "aws_route_table.rt-Terraform (expand)" (*terraform.nodeExpandApplyableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:20.990+0530 [DEBUG] ProviderTransformer: "aws_security_group.allow_all (expand)" (*terraform.nodeExpandApplyableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:20.990+0530 [DEBUG] ProviderTransformer: "aws_subnet.Subnet-Public-Terraform (expand)" (*terraform.nodeExpandApplyableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:20.990+0530 [DEBUG] ProviderTransformer: "aws_instance.web-1" (*terraform.NodeApplyableResourceInstance) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:20.990+0530 [DEBUG] ProviderTransformer: "aws_instance.web-1 (expand)" (*terraform.nodeExpandApplyableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:20.990+0530 [DEBUG] ProviderTransformer: "aws_vpc.Vpc-Terraform (expand)" (*terraform.nodeExpandApplyableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:20.990+0530 [DEBUG] ProviderTransformer: "aws_internet_gateway.Igw-Terraform (expand)" (*terraform.nodeExpandApplyableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:20.990+0530 [DEBUG] ProviderTransformer: "aws_route_table_association.rta-Public-Terraform (expand)" (*terraform.nodeExpandApplyableResource) needs provider["registry.terraform.io/hashicorp/aws"]
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "aws_route_table_association.rta-Public-Terraform (expand)" references: []
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "aws_route_table.rt-Terraform (expand)" references: []
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "var.rt_cidr_block" references: []
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "var.ingress_from_port" references: []
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "var.ingress_to_port" references: []
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "provider[\"registry.terraform.io/hashicorp/aws\"]" references: [var.region]
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "aws_security_group.allow_all (expand)" references: []
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "aws_subnet.Subnet-Public-Terraform (expand)" references: []
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "var.azs" references: []
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "var.amis" references: []
+2025-10-20T18:47:20.990+0530 [INFO]  ReferenceTransformer: reference not found: "terraform.workspace"
+2025-10-20T18:47:20.990+0530 [INFO]  ReferenceTransformer: reference not found: "terraform.workspace"
+2025-10-20T18:47:20.990+0530 [INFO]  ReferenceTransformer: reference not found: "terraform.workspace"
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "aws_instance.web-1" references: [aws_security_group.allow_all (expand) var.amis var.region var.azs var.key_name aws_subnet.Subnet-Public-Terraform (expand) var.instance_type]
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "aws_instance.web-1 (expand)" references: []
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "aws_vpc.Vpc-Terraform (expand)" references: []
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "var.cidr_block" references: []
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "var.instance_type" references: []
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "var.region" references: []
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "aws_internet_gateway.Igw-Terraform (expand)" references: []
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "var.subnet_cidr_block" references: []
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "var.ec2_associate_public_ip_address" references: []
+2025-10-20T18:47:20.990+0530 [DEBUG] ReferenceTransformer: "var.key_name" references: []
+2025-10-20T18:47:20.990+0530 [DEBUG] pruneUnusedNodes: aws_vpc.Vpc-Terraform (expand) is no longer needed, removing
+2025-10-20T18:47:20.990+0530 [DEBUG] pruneUnusedNodes: aws_internet_gateway.Igw-Terraform (expand) is no longer needed, removing
+2025-10-20T18:47:20.990+0530 [DEBUG] pruneUnusedNodes: aws_route_table_association.rta-Public-Terraform (expand) is no longer needed, removing
+2025-10-20T18:47:20.990+0530 [DEBUG] pruneUnusedNodes: aws_route_table.rt-Terraform (expand) is no longer needed, removing
+2025-10-20T18:47:20.991+0530 [DEBUG] Starting graph walk: walkApply
+2025-10-20T18:47:20.991+0530 [DEBUG] created provider logger: level=debug
+2025-10-20T18:47:20.991+0530 [INFO]  provider: configuring client automatic mTLS
+2025-10-20T18:47:20.993+0530 [DEBUG] provider: starting plugin: path=.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5 args=[.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5]
+2025-10-20T18:47:21.008+0530 [DEBUG] provider: plugin started: path=.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5 pid=1416
+2025-10-20T18:47:21.009+0530 [DEBUG] provider: waiting for RPC address: path=.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5
+2025-10-20T18:47:21.095+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Starting github.com/hashicorp/terraform-provider-aws@6.17.0 (go1.24.8)...
+2025-10-20T18:47:21.095+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Creating Terraform AWS Provider (SDKv2-style)...
+2025-10-20T18:47:21.107+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Initializing Terraform AWS Provider (SDKv2-style)...
+2025-10-20T18:47:21.115+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Creating Terraform AWS Provider (Framework-style)...
+2025-10-20T18:47:21.124+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Initializing Terraform AWS Provider (Framework-style)...
+2025-10-20T18:47:21.124+0530 [INFO]  provider.terraform-provider-aws_v6.17.0_x5: configuring server automatic mTLS: timestamp=2025-10-20T18:47:21.124+0530
+2025-10-20T18:47:21.128+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: plugin address: network=unix address=/var/folders/lf/j24wyv41223ckdwsq8_wsc7m0000gn/T/plugin299803919 timestamp=2025-10-20T18:47:21.128+0530
+2025-10-20T18:47:21.128+0530 [DEBUG] provider: using plugin: version=5
+2025-10-20T18:47:21.568+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Configuring Terraform AWS Provider: @module=aws tf_req_id=18caeed4-92f2-9d22-5680-9f3fc870d7dc tf_rpc=ConfigureProvider tf_mux_provider=*schema.GRPCProviderServer tf_provider_addr=registry.terraform.io/hashicorp/aws @caller=github.com/hashicorp/terraform-provider-aws/internal/conns/config.go:143 timestamp=2025-10-20T18:47:21.568+0530
+2025-10-20T18:47:21.568+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Resolving credentials provider: tf_req_id=18caeed4-92f2-9d22-5680-9f3fc870d7dc tf_rpc=ConfigureProvider @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:47 tf_mux_provider=*schema.GRPCProviderServer tf_provider_addr=registry.terraform.io/hashicorp/aws @module=aws.aws-base timestamp=2025-10-20T18:47:21.568+0530
+2025-10-20T18:47:21.568+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Loading configuration: tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=18caeed4-92f2-9d22-5680-9f3fc870d7dc tf_rpc=ConfigureProvider @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:47 @module=aws.aws-base tf_mux_provider=*schema.GRPCProviderServer timestamp=2025-10-20T18:47:21.568+0530
+2025-10-20T18:47:21.568+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Retrieving credentials: @module=aws.aws-base tf_mux_provider=*schema.GRPCProviderServer tf_req_id=18caeed4-92f2-9d22-5680-9f3fc870d7dc tf_rpc=ConfigureProvider @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:47 tf_provider_addr=registry.terraform.io/hashicorp/aws timestamp=2025-10-20T18:47:21.568+0530
+2025-10-20T18:47:21.568+0530 [INFO]  provider.terraform-provider-aws_v6.17.0_x5: Retrieved credentials: @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:39 @module=aws.aws-base tf_req_id=18caeed4-92f2-9d22-5680-9f3fc870d7dc tf_aws.credentials_source="SharedConfigCredentials: /Users/sabiralisk/.aws/credentials" tf_mux_provider=*schema.GRPCProviderServer tf_provider_addr=registry.terraform.io/hashicorp/aws tf_rpc=ConfigureProvider timestamp=2025-10-20T18:47:21.568+0530
+2025-10-20T18:47:21.568+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Loading configuration: tf_mux_provider=*schema.GRPCProviderServer tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=18caeed4-92f2-9d22-5680-9f3fc870d7dc tf_rpc=ConfigureProvider @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:47 @module=aws.aws-base timestamp=2025-10-20T18:47:21.568+0530
+2025-10-20T18:47:21.568+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Retrieving AWS account details: tf_mux_provider=*schema.GRPCProviderServer tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=18caeed4-92f2-9d22-5680-9f3fc870d7dc tf_rpc=ConfigureProvider @caller=github.com/hashicorp/terraform-provider-aws/internal/conns/config.go:167 @module=aws timestamp=2025-10-20T18:47:21.568+0530
+2025-10-20T18:47:21.568+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: Retrieving caller identity from STS: @module=aws.aws-base tf_rpc=ConfigureProvider tf_mux_provider=*schema.GRPCProviderServer tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=18caeed4-92f2-9d22-5680-9f3fc870d7dc @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:47 timestamp=2025-10-20T18:47:21.568+0530
+2025-10-20T18:47:21.569+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: http.method=POST http.request.header.x_amz_date=20251020T131721Z tf_aws.sdk=aws-sdk-go-v2 tf_req_id=18caeed4-92f2-9d22-5680-9f3fc870d7dc @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:47 aws.region=us-east-1 http.request.header.content_type=application/x-www-form-urlencoded rpc.method=GetCallerIdentity tf_aws.signing_region= http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/sts/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" http.request.header.amz_sdk_request="attempt=1; max=25" http.request_content_length=43 http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/sts#1.38.6 m/n" rpc.system=aws-api tf_provider_addr=registry.terraform.io/hashicorp/aws @module=aws.aws-base tf_rpc=ConfigureProvider http.url=https://sts.us-east-1.amazonaws.com/ net.peer.name=sts.us-east-1.amazonaws.com rpc.service=STS tf_mux_provider=*schema.GRPCProviderServer http.request.body="Action=GetCallerIdentity&Version=2011-06-15
+" http.request.header.amz_sdk_invocation_id=b3636dc0-2980-4b1f-b30f-c2c784a73419 timestamp=2025-10-20T18:47:21.569+0530
+2025-10-20T18:47:23.944+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: http.response_content_length=387 http.status_code=200 rpc.method=GetCallerIdentity tf_rpc=ConfigureProvider aws.region=us-east-1 http.duration=2373 http.response.header.x_amz_sts_extended_request_id=MTp1cy1lYXN0LTE6MTc2MDk2NjI0Mzg4MTpSOlVtUzVQbHg5 http.response.header.x_amzn_requestid=851259df-fd09-4130-a201-73b0dfeead59 rpc.service=STS tf_aws.sdk=aws-sdk-go-v2 tf_provider_addr=registry.terraform.io/hashicorp/aws http.response.body="<GetCallerIdentityResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
+  <GetCallerIdentityResult>
+    <Arn>arn:aws:iam::418272769062:root</Arn>
+    <UserId>418272769062</UserId>
+    <Account>418272769062</Account>
+  </GetCallerIdentityResult>
+  <ResponseMetadata>
+    <RequestId>851259df-fd09-4130-a201-73b0dfeead59</RequestId>
+  </ResponseMetadata>
+</GetCallerIdentityResponse>
+" http.response.header.content_type=text/xml tf_mux_provider=*schema.GRPCProviderServer tf_req_id=18caeed4-92f2-9d22-5680-9f3fc870d7dc http.response.header.date="Mon, 20 Oct 2025 13:17:23 GMT" tf_aws.signing_region= @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:47 @module=aws.aws-base rpc.system=aws-api timestamp=2025-10-20T18:47:23.942+0530
+2025-10-20T18:47:23.944+0530 [INFO]  provider.terraform-provider-aws_v6.17.0_x5: Retrieved caller identity from STS: @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:39 tf_mux_provider=*schema.GRPCProviderServer tf_req_id=18caeed4-92f2-9d22-5680-9f3fc870d7dc tf_rpc=ConfigureProvider @module=aws.aws-base tf_provider_addr=registry.terraform.io/hashicorp/aws timestamp=2025-10-20T18:47:23.943+0530
+2025-10-20T18:47:23.964+0530 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_instance.web-1, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .user_data_replace_on_change: planned value cty.False for a non-computed attribute
+      - .force_destroy: planned value cty.False for a non-computed attribute
+      - .source_dest_check: planned value cty.True for a non-computed attribute
+      - .get_password_data: planned value cty.False for a non-computed attribute
+      - .private_dns_name_options: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .ebs_block_device: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .maintenance_options: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .metadata_options: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .network_interface: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .primary_network_interface: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .capacity_reservation_specification: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .cpu_options: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .enclave_options: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .ephemeral_block_device: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .instance_market_options: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+      - .root_block_device: attribute representing nested block must not be unknown itself; set nested attribute values to unknown instead
+[0m[1maws_instance.web-1: Creating...[0m[0m
+2025-10-20T18:47:23.965+0530 [INFO]  Starting apply for aws_instance.web-1
+2025-10-20T18:47:23.966+0530 [DEBUG] aws_instance.web-1: applying the planned Create change
+2025-10-20T18:47:23.967+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: [DEBUG] setting computed for "metadata_options" from ComputedKeys
+2025-10-20T18:47:23.967+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: [DEBUG] setting computed for "cpu_options" from ComputedKeys
+2025-10-20T18:47:23.968+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: [DEBUG] setting computed for "enclave_options" from ComputedKeys
+2025-10-20T18:47:23.968+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: [DEBUG] setting computed for "security_groups" from ComputedKeys
+2025-10-20T18:47:23.968+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: [DEBUG] setting computed for "secondary_private_ips" from ComputedKeys
+2025-10-20T18:47:23.968+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: [DEBUG] setting computed for "ephemeral_block_device" from ComputedKeys
+2025-10-20T18:47:23.968+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: [DEBUG] setting computed for "root_block_device" from ComputedKeys
+2025-10-20T18:47:23.968+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: [DEBUG] setting computed for "capacity_reservation_specification" from ComputedKeys
+2025-10-20T18:47:23.968+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: [DEBUG] setting computed for "ipv6_addresses" from ComputedKeys
+2025-10-20T18:47:23.968+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: [DEBUG] setting computed for "ebs_block_device" from ComputedKeys
+2025-10-20T18:47:23.968+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: [DEBUG] setting computed for "network_interface" from ComputedKeys
+2025-10-20T18:47:23.968+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: [DEBUG] setting computed for "primary_network_interface" from ComputedKeys
+2025-10-20T18:47:23.968+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: [DEBUG] setting computed for "private_dns_name_options" from ComputedKeys
+2025-10-20T18:47:23.968+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: [DEBUG] setting computed for "instance_market_options" from ComputedKeys
+2025-10-20T18:47:23.968+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: [DEBUG] setting computed for "network_interface" from ComputedKeys
+2025-10-20T18:47:23.968+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: [DEBUG] setting computed for "maintenance_options" from ComputedKeys
+2025-10-20T18:47:23.970+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: http.method=POST http.request.header.content_type=application/x-www-form-urlencoded http.request_content_length=1050 tf_resource_type=aws_instance aws.region=us-east-1 @module=aws http.request.body="Action=RunInstances&ClientToken=terraform-20251020131723968800000001&DisableApiTermination=false&EbsOptimized=false&HibernationOptions.Configured=false&ImageId=ami-0360c520857e3138f&InstanceType=t2.micro&KeyName=aws-login&MaxCount=1&MinCount=1&Monitoring.Enabled=false&NetworkInterface.1.AssociatePublicIpAddress=true&NetworkInterface.1.DeviceIndex=0&NetworkInterface.1.SecurityGroupId.1=sg-0324b1c6417beae3e&NetworkInterface.1.SubnetId=subnet-048eb9387032917ef&Placement.AvailabilityZone=us-east-1b&TagSpecification.1.ResourceType=instance&TagSpecification.1.Tag.1.Key=Name&TagSpecification.1.Tag.1.Value=uat-ec2&TagSpecification.1.Tag.2.Key=owner&TagSpecification.1.Tag.2.Value=Sabir&TagSpecification.1.Tag.3.Key=Project&TagSpecification.1.Tag.3.Value=Terraform&UserData=IyEvYmluL2Jhc2gKCXN1ZG8gYXB0LWdldCB1cGRhdGUKCXN1ZG8gYXB0LWdldCBpbnN0YWxsIC15IG5naW54CgllY2hvICI8aDE%2BdWF0LVNlcnZlci0xPC9oMT4iIHwgc3VkbyB0ZWUgL3Zhci93d3cvaHRtbC9pbmRleC5odG1sCglzdWRvIHN5c3RlbWN0bCBzdGFydCBuZ2lueAoJc3VkbyBzeXN0ZW1jdGwgZW5hYmxlIG5naW54Cg%3D%3D&Version=2016-11-15
+[truncated...]" net.peer.name=ec2.us-east-1.amazonaws.com rpc.system=aws-api tf_aws.signing_region= tf_provider_addr=registry.terraform.io/hashicorp/aws tf_aws.sdk=aws-sdk-go-v2 http.request.header.amz_sdk_request="attempt=1; max=25" rpc.method=RunInstances http.request.header.x_amz_date=20251020T131723Z tf_mux_provider=*schema.GRPCProviderServer tf_req_id=b7512369-b920-d4da-5597-30185d621292 http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" http.request.header.amz_sdk_invocation_id=7c67783e-4988-4e34-979c-1183012f5810 http.url=https://ec2.us-east-1.amazonaws.com/ http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/ec2#1.257.0 m/n" rpc.service=EC2 tf_rpc=ApplyResourceChange @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 timestamp=2025-10-20T18:47:23.969+0530
+2025-10-20T18:47:26.170+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: @module=aws http.response.header.content_type=text/xml;charset=UTF-8 http.status_code=503 rpc.method=RunInstances rpc.system=aws-api tf_provider_addr=registry.terraform.io/hashicorp/aws tf_rpc=ApplyResourceChange http.response.header.server=AmazonEC2 http.response.header.strict_transport_security="max-age=31536000; includeSubDomains" http.response.header.vary=accept-encoding http.response.header.x_amzn_requestid=c20d4a48-af8e-4f1b-8b03-d81307c29935 tf_aws.sdk=aws-sdk-go-v2 tf_aws.signing_region= http.duration=2199 http.response.body="<?xml version="1.0" encoding="UTF-8"?>
+<Response><Errors><Error><Code>RequestLimitExceeded</Code><Message>Request limit exceeded. Account 418272769062 has been throttled on ec2:RunInstances.</Message></Error></Errors><RequestID>c20d4a48-af8e-4f1b-8b03-d81307c29935</RequestID></Response>
+" http.response.header.date="Mon, 20 Oct 2025 13:17:25 GMT" tf_mux_provider=*schema.GRPCProviderServer @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 aws.region=us-east-1 http.response.header.cache_control="no-cache, no-store" rpc.service=EC2 tf_req_id=b7512369-b920-d4da-5597-30185d621292 tf_resource_type=aws_instance timestamp=2025-10-20T18:47:26.170+0530
+2025-10-20T18:47:27.757+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: retrying request EC2/RunInstances, attempt 2: aws.region=us-east-1 rpc.method=RunInstances rpc.system=aws-api tf_rpc=ApplyResourceChange tf_aws.sdk=aws-sdk-go-v2 @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 @module=aws tf_mux_provider=*schema.GRPCProviderServer tf_resource_type=aws_instance rpc.service=EC2 tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=b7512369-b920-d4da-5597-30185d621292 timestamp=2025-10-20T18:47:27.757+0530
+2025-10-20T18:47:27.759+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: http.request.header.content_type=application/x-www-form-urlencoded tf_mux_provider=*schema.GRPCProviderServer tf_provider_addr=registry.terraform.io/hashicorp/aws http.request.header.amz_sdk_request="attempt=2; max=25" http.request.header.x_amz_date=20251020T131727Z tf_resource_type=aws_instance rpc.method=RunInstances tf_req_id=b7512369-b920-d4da-5597-30185d621292 http.request_content_length=1050 http.resend_count=2 aws.region=us-east-1 http.request.body="Action=RunInstances&ClientToken=terraform-20251020131723968800000001&DisableApiTermination=false&EbsOptimized=false&HibernationOptions.Configured=false&ImageId=ami-0360c520857e3138f&InstanceType=t2.micro&KeyName=aws-login&MaxCount=1&MinCount=1&Monitoring.Enabled=false&NetworkInterface.1.AssociatePublicIpAddress=true&NetworkInterface.1.DeviceIndex=0&NetworkInterface.1.SecurityGroupId.1=sg-0324b1c6417beae3e&NetworkInterface.1.SubnetId=subnet-048eb9387032917ef&Placement.AvailabilityZone=us-east-1b&TagSpecification.1.ResourceType=instance&TagSpecification.1.Tag.1.Key=Name&TagSpecification.1.Tag.1.Value=uat-ec2&TagSpecification.1.Tag.2.Key=owner&TagSpecification.1.Tag.2.Value=Sabir&TagSpecification.1.Tag.3.Key=Project&TagSpecification.1.Tag.3.Value=Terraform&UserData=IyEvYmluL2Jhc2gKCXN1ZG8gYXB0LWdldCB1cGRhdGUKCXN1ZG8gYXB0LWdldCBpbnN0YWxsIC15IG5naW54CgllY2hvICI8aDE%2BdWF0LVNlcnZlci0xPC9oMT4iIHwgc3VkbyB0ZWUgL3Zhci93d3cvaHRtbC9pbmRleC5odG1sCglzdWRvIHN5c3RlbWN0bCBzdGFydCBuZ2lueAoJc3VkbyBzeXN0ZW1jdGwgZW5hYmxlIG5naW54Cg%3D%3D&Version=2016-11-15
+[truncated...]" http.url=https://ec2.us-east-1.amazonaws.com/ tf_rpc=ApplyResourceChange @module=aws http.method=POST rpc.service=EC2 rpc.system=aws-api tf_aws.sdk=aws-sdk-go-v2 http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/ec2#1.257.0 m/n" tf_aws.signing_region= @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 http.request.header.amz_sdk_invocation_id=7c67783e-4988-4e34-979c-1183012f5810 net.peer.name=ec2.us-east-1.amazonaws.com timestamp=2025-10-20T18:47:27.758+0530
+2025-10-20T18:47:30.249+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: http.status_code=503 rpc.method=RunInstances tf_provider_addr=registry.terraform.io/hashicorp/aws @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 http.response.header.server=AmazonEC2 http.response.header.x_amzn_requestid=1a53d846-ef1d-4591-bec0-a185380e03d7 aws.region=us-east-1 tf_aws.signing_region= tf_mux_provider=*schema.GRPCProviderServer tf_resource_type=aws_instance http.response.header.content_type=text/xml;charset=UTF-8 http.response.header.date="Mon, 20 Oct 2025 13:17:29 GMT" http.response.header.strict_transport_security="max-age=31536000; includeSubDomains" http.response.header.vary=accept-encoding http.response.header.cache_control="no-cache, no-store" rpc.service=EC2 rpc.system=aws-api tf_aws.sdk=aws-sdk-go-v2 @module=aws http.duration=2490 http.response.body="<?xml version="1.0" encoding="UTF-8"?>
+<Response><Errors><Error><Code>RequestLimitExceeded</Code><Message>Request limit exceeded. Account 418272769062 has been throttled on ec2:RunInstances.</Message></Error></Errors><RequestID>1a53d846-ef1d-4591-bec0-a185380e03d7</RequestID></Response>
+" tf_req_id=b7512369-b920-d4da-5597-30185d621292 tf_rpc=ApplyResourceChange timestamp=2025-10-20T18:47:30.249+0530
+2025-10-20T18:47:33.277+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: retrying request EC2/RunInstances, attempt 3: aws.region=us-east-1 rpc.service=EC2 tf_provider_addr=registry.terraform.io/hashicorp/aws @module=aws rpc.system=aws-api tf_aws.sdk=aws-sdk-go-v2 tf_req_id=b7512369-b920-d4da-5597-30185d621292 tf_rpc=ApplyResourceChange tf_resource_type=aws_instance @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 rpc.method=RunInstances tf_mux_provider=*schema.GRPCProviderServer timestamp=2025-10-20T18:47:33.276+0530
+2025-10-20T18:47:33.278+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: tf_aws.sdk=aws-sdk-go-v2 http.method=POST http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" http.request.body="Action=RunInstances&ClientToken=terraform-20251020131723968800000001&DisableApiTermination=false&EbsOptimized=false&HibernationOptions.Configured=false&ImageId=ami-0360c520857e3138f&InstanceType=t2.micro&KeyName=aws-login&MaxCount=1&MinCount=1&Monitoring.Enabled=false&NetworkInterface.1.AssociatePublicIpAddress=true&NetworkInterface.1.DeviceIndex=0&NetworkInterface.1.SecurityGroupId.1=sg-0324b1c6417beae3e&NetworkInterface.1.SubnetId=subnet-048eb9387032917ef&Placement.AvailabilityZone=us-east-1b&TagSpecification.1.ResourceType=instance&TagSpecification.1.Tag.1.Key=Name&TagSpecification.1.Tag.1.Value=uat-ec2&TagSpecification.1.Tag.2.Key=owner&TagSpecification.1.Tag.2.Value=Sabir&TagSpecification.1.Tag.3.Key=Project&TagSpecification.1.Tag.3.Value=Terraform&UserData=IyEvYmluL2Jhc2gKCXN1ZG8gYXB0LWdldCB1cGRhdGUKCXN1ZG8gYXB0LWdldCBpbnN0YWxsIC15IG5naW54CgllY2hvICI8aDE%2BdWF0LVNlcnZlci0xPC9oMT4iIHwgc3VkbyB0ZWUgL3Zhci93d3cvaHRtbC9pbmRleC5odG1sCglzdWRvIHN5c3RlbWN0bCBzdGFydCBuZ2lueAoJc3VkbyBzeXN0ZW1jdGwgZW5hYmxlIG5naW54Cg%3D%3D&Version=2016-11-15
+[truncated...]" http.request.header.x_amz_date=20251020T131732Z net.peer.name=ec2.us-east-1.amazonaws.com tf_rpc=ApplyResourceChange @module=aws http.request_content_length=1050 tf_mux_provider=*schema.GRPCProviderServer tf_req_id=b7512369-b920-d4da-5597-30185d621292 http.url=https://ec2.us-east-1.amazonaws.com/ rpc.service=EC2 http.request.header.amz_sdk_invocation_id=7c67783e-4988-4e34-979c-1183012f5810 http.request.header.content_type=application/x-www-form-urlencoded rpc.system=aws-api tf_aws.signing_region= @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/ec2#1.257.0 m/n" aws.region=us-east-1 http.resend_count=3 tf_provider_addr=registry.terraform.io/hashicorp/aws tf_resource_type=aws_instance http.request.header.amz_sdk_request="attempt=3; max=25" rpc.method=RunInstances timestamp=2025-10-20T18:47:33.277+0530
+[0m[1maws_instance.web-1: Still creating... [10s elapsed][0m[0m
+2025-10-20T18:47:35.880+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: tf_mux_provider=*schema.GRPCProviderServer @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 aws.region=us-east-1 http.response.header.x_amzn_requestid=9aebe7bc-4231-4a7b-b106-a936dcfdaa7d rpc.service=EC2 rpc.system=aws-api tf_aws.sdk=aws-sdk-go-v2 tf_aws.signing_region= http.duration=2602 http.response.body="<?xml version="1.0" encoding="UTF-8"?>
+<Response><Errors><Error><Code>RequestLimitExceeded</Code><Message>Request limit exceeded. Account 418272769062 has been throttled on ec2:RunInstances.</Message></Error></Errors><RequestID>9aebe7bc-4231-4a7b-b106-a936dcfdaa7d</RequestID></Response>
+" rpc.method=RunInstances tf_req_id=b7512369-b920-d4da-5597-30185d621292 tf_resource_type=aws_instance tf_rpc=ApplyResourceChange http.response.header.date="Mon, 20 Oct 2025 13:17:34 GMT" http.response.header.server=AmazonEC2 http.response.header.vary=accept-encoding @module=aws http.response.header.cache_control="no-cache, no-store" http.response.header.content_type=text/xml;charset=UTF-8 http.response.header.strict_transport_security="max-age=31536000; includeSubDomains" http.status_code=503 tf_provider_addr=registry.terraform.io/hashicorp/aws timestamp=2025-10-20T18:47:35.880+0530
+2025-10-20T18:47:41.737+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: retrying request EC2/RunInstances, attempt 4: rpc.method=RunInstances rpc.service=EC2 tf_mux_provider=*schema.GRPCProviderServer @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 aws.region=us-east-1 rpc.system=aws-api tf_aws.sdk=aws-sdk-go-v2 tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=b7512369-b920-d4da-5597-30185d621292 tf_resource_type=aws_instance tf_rpc=ApplyResourceChange @module=aws timestamp=2025-10-20T18:47:41.737+0530
+2025-10-20T18:47:41.738+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: rpc.method=RunInstances tf_provider_addr=registry.terraform.io/hashicorp/aws http.request.header.content_type=application/x-www-form-urlencoded http.request_content_length=1050 tf_aws.sdk=aws-sdk-go-v2 @module=aws http.url=https://ec2.us-east-1.amazonaws.com/ http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/ec2#1.257.0 m/n" rpc.service=EC2 @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 http.request.header.amz_sdk_invocation_id=7c67783e-4988-4e34-979c-1183012f5810 http.request.header.amz_sdk_request="attempt=4; max=25" tf_aws.signing_region= tf_resource_type=aws_instance http.request.body="Action=RunInstances&ClientToken=terraform-20251020131723968800000001&DisableApiTermination=false&EbsOptimized=false&HibernationOptions.Configured=false&ImageId=ami-0360c520857e3138f&InstanceType=t2.micro&KeyName=aws-login&MaxCount=1&MinCount=1&Monitoring.Enabled=false&NetworkInterface.1.AssociatePublicIpAddress=true&NetworkInterface.1.DeviceIndex=0&NetworkInterface.1.SecurityGroupId.1=sg-0324b1c6417beae3e&NetworkInterface.1.SubnetId=subnet-048eb9387032917ef&Placement.AvailabilityZone=us-east-1b&TagSpecification.1.ResourceType=instance&TagSpecification.1.Tag.1.Key=Name&TagSpecification.1.Tag.1.Value=uat-ec2&TagSpecification.1.Tag.2.Key=owner&TagSpecification.1.Tag.2.Value=Sabir&TagSpecification.1.Tag.3.Key=Project&TagSpecification.1.Tag.3.Value=Terraform&UserData=IyEvYmluL2Jhc2gKCXN1ZG8gYXB0LWdldCB1cGRhdGUKCXN1ZG8gYXB0LWdldCBpbnN0YWxsIC15IG5naW54CgllY2hvICI8aDE%2BdWF0LVNlcnZlci0xPC9oMT4iIHwgc3VkbyB0ZWUgL3Zhci93d3cvaHRtbC9pbmRleC5odG1sCglzdWRvIHN5c3RlbWN0bCBzdGFydCBuZ2lueAoJc3VkbyBzeXN0ZW1jdGwgZW5hYmxlIG5naW54Cg%3D%3D&Version=2016-11-15
+[truncated...]" http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" rpc.system=aws-api http.method=POST tf_req_id=b7512369-b920-d4da-5597-30185d621292 tf_rpc=ApplyResourceChange http.resend_count=4 tf_mux_provider=*schema.GRPCProviderServer aws.region=us-east-1 http.request.header.x_amz_date=20251020T131740Z net.peer.name=ec2.us-east-1.amazonaws.com timestamp=2025-10-20T18:47:41.738+0530
+[0m[1maws_instance.web-1: Still creating... [20s elapsed][0m[0m
+2025-10-20T18:47:44.225+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: http.response.header.cache_control="no-cache, no-store" tf_aws.sdk=aws-sdk-go-v2 tf_aws.signing_region= tf_resource_type=aws_instance tf_rpc=ApplyResourceChange aws.region=us-east-1 http.duration=2486 http.response.header.date="Mon, 20 Oct 2025 13:17:43 GMT" http.status_code=503 rpc.system=aws-api rpc.service=EC2 tf_mux_provider=*schema.GRPCProviderServer http.response.body="<?xml version="1.0" encoding="UTF-8"?>
+<Response><Errors><Error><Code>RequestLimitExceeded</Code><Message>Request limit exceeded. Account 418272769062 has been throttled on ec2:RunInstances.</Message></Error></Errors><RequestID>f1b988fc-a9f4-4092-8f6d-7e7533d0a852</RequestID></Response>
+" http.response.header.content_type=text/xml;charset=UTF-8 http.response.header.server=AmazonEC2 http.response.header.strict_transport_security="max-age=31536000; includeSubDomains" tf_req_id=b7512369-b920-d4da-5597-30185d621292 @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 @module=aws http.response.header.vary=accept-encoding http.response.header.x_amzn_requestid=f1b988fc-a9f4-4092-8f6d-7e7533d0a852 rpc.method=RunInstances tf_provider_addr=registry.terraform.io/hashicorp/aws timestamp=2025-10-20T18:47:44.225+0530
+2025-10-20T18:47:53.917+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: retrying request EC2/RunInstances, attempt 5: tf_aws.sdk=aws-sdk-go-v2 rpc.method=RunInstances rpc.service=EC2 @module=aws tf_mux_provider=*schema.GRPCProviderServer tf_req_id=b7512369-b920-d4da-5597-30185d621292 @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 tf_provider_addr=registry.terraform.io/hashicorp/aws tf_rpc=ApplyResourceChange aws.region=us-east-1 rpc.system=aws-api tf_resource_type=aws_instance timestamp=2025-10-20T18:47:53.917+0530
+2025-10-20T18:47:53.918+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Request Sent: http.request.header.amz_sdk_request="attempt=5; max=25" @module=aws http.request_content_length=1050 tf_provider_addr=registry.terraform.io/hashicorp/aws aws.region=us-east-1 rpc.method=RunInstances tf_aws.sdk=aws-sdk-go-v2 tf_mux_provider=*schema.GRPCProviderServer tf_req_id=b7512369-b920-d4da-5597-30185d621292 tf_rpc=ApplyResourceChange @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 net.peer.name=ec2.us-east-1.amazonaws.com tf_aws.signing_region= http.url=https://ec2.us-east-1.amazonaws.com/ rpc.service=EC2 http.method=POST http.request.header.content_type=application/x-www-form-urlencoded http.request.header.x_amz_date=20251020T131752Z http.user_agent="APN/1.0 HashiCorp/1.0 Terraform/1.5.7 (+https://www.terraform.io) terraform-provider-aws/6.17.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.39.2 ua/2.1 os/macos lang/go#1.24.8 md/GOOS#darwin md/GOARCH#arm64 api/ec2#1.257.0 m/n" http.request.body="Action=RunInstances&ClientToken=terraform-20251020131723968800000001&DisableApiTermination=false&EbsOptimized=false&HibernationOptions.Configured=false&ImageId=ami-0360c520857e3138f&InstanceType=t2.micro&KeyName=aws-login&MaxCount=1&MinCount=1&Monitoring.Enabled=false&NetworkInterface.1.AssociatePublicIpAddress=true&NetworkInterface.1.DeviceIndex=0&NetworkInterface.1.SecurityGroupId.1=sg-0324b1c6417beae3e&NetworkInterface.1.SubnetId=subnet-048eb9387032917ef&Placement.AvailabilityZone=us-east-1b&TagSpecification.1.ResourceType=instance&TagSpecification.1.Tag.1.Key=Name&TagSpecification.1.Tag.1.Value=uat-ec2&TagSpecification.1.Tag.2.Key=owner&TagSpecification.1.Tag.2.Value=Sabir&TagSpecification.1.Tag.3.Key=Project&TagSpecification.1.Tag.3.Value=Terraform&UserData=IyEvYmluL2Jhc2gKCXN1ZG8gYXB0LWdldCB1cGRhdGUKCXN1ZG8gYXB0LWdldCBpbnN0YWxsIC15IG5naW54CgllY2hvICI8aDE%2BdWF0LVNlcnZlci0xPC9oMT4iIHwgc3VkbyB0ZWUgL3Zhci93d3cvaHRtbC9pbmRleC5odG1sCglzdWRvIHN5c3RlbWN0bCBzdGFydCBuZ2lueAoJc3VkbyBzeXN0ZW1jdGwgZW5hYmxlIG5naW54Cg%3D%3D&Version=2016-11-15
+[truncated...]" http.request.header.amz_sdk_invocation_id=7c67783e-4988-4e34-979c-1183012f5810 http.request.header.authorization="AWS4-HMAC-SHA256 Credential=AKIA************5UHN/20251020/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-date, Signature=*****" tf_resource_type=aws_instance http.resend_count=5 rpc.system=aws-api timestamp=2025-10-20T18:47:53.918+0530
+[0m[1maws_instance.web-1: Still creating... [30s elapsed][0m[0m
+2025-10-20T18:47:56.534+0530 [DEBUG] provider.terraform-provider-aws_v6.17.0_x5: HTTP Response Received: http.response.header.date="Mon, 20 Oct 2025 13:17:55 GMT" http.response.header.vary=accept-encoding http.response.header.x_amzn_requestid=39ecc0fc-12aa-467b-a6a9-58095befd029 @module=aws http.response.body="<?xml version="1.0" encoding="UTF-8"?>
+<Response><Errors><Error><Code>RequestLimitExceeded</Code><Message>Request limit exceeded. Account 418272769062 has been throttled on ec2:RunInstances.</Message></Error></Errors><RequestID>39ecc0fc-12aa-467b-a6a9-58095befd029</RequestID></Response>
+" http.response.header.content_type=text/xml;charset=UTF-8 http.status_code=503 tf_rpc=ApplyResourceChange tf_resource_type=aws_instance aws.region=us-east-1 rpc.method=RunInstances rpc.service=EC2 tf_aws.sdk=aws-sdk-go-v2 tf_aws.signing_region= tf_req_id=b7512369-b920-d4da-5597-30185d621292 rpc.system=aws-api tf_mux_provider=*schema.GRPCProviderServer tf_provider_addr=registry.terraform.io/hashicorp/aws @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.67/logging/tf_logger.go:45 http.duration=2614 http.response.header.cache_control="no-cache, no-store" http.response.header.server=AmazonEC2 http.response.header.strict_transport_security="max-age=31536000; includeSubDomains" timestamp=2025-10-20T18:47:56.533+0530
+[0m[1maws_instance.web-1: Still creating... [40s elapsed][0m[0m
+Stopping operation...
+2025-10-20T18:48:11.327+0530 [DEBUG] states/remote: state read serial is: 4; serial is: 4
+2025-10-20T18:48:11.327+0530 [DEBUG] states/remote: state read lineage is: 40f4fafa-c28c-667e-85e7-7ba5d37d770e; lineage is: 40f4fafa-c28c-667e-85e7-7ba5d37d770e
+
+Interrupt received.
+Please wait for Terraform to exit or data loss may occur.
+Gracefully shutting down...
+
+2025-10-20T18:48:11.328+0530 [WARN]  terraform: Stop called, initiating interrupt sequence
+2025-10-20T18:48:11.328+0530 [WARN]  terraform: run context exists, stopping
+2025-10-20T18:48:11.328+0530 [DEBUG] states/remote: state read serial is: 4; serial is: 4
+2025-10-20T18:48:11.328+0530 [DEBUG] states/remote: state read lineage is: 40f4fafa-c28c-667e-85e7-7ba5d37d770e; lineage is: 40f4fafa-c28c-667e-85e7-7ba5d37d770e
+2025-10-20T18:48:11.328+0530 [INFO]  terraform: waiting for graceful stop to complete
+2025-10-20T18:48:11.330+0530 [ERROR] provider.terraform-provider-aws_v6.17.0_x5: Response contains error diagnostic: tf_proto_version=5.10 tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=b7512369-b920-d4da-5597-30185d621292 @caller=github.com/hashicorp/terraform-plugin-go@v0.29.0/tfprotov5/internal/diag/diagnostics.go:58 @module=sdk.proto diagnostic_detail= diagnostic_severity=ERROR diagnostic_summary="creating EC2 Instance: operation error EC2: RunInstances, request canceled, context canceled" tf_resource_type=aws_instance tf_rpc=ApplyResourceChange timestamp=2025-10-20T18:48:11.330+0530
+2025-10-20T18:48:11.331+0530 [DEBUG] states/remote: state read serial is: 4; serial is: 4
+2025-10-20T18:48:11.331+0530 [DEBUG] states/remote: state read lineage is: 40f4fafa-c28c-667e-85e7-7ba5d37d770e; lineage is: 40f4fafa-c28c-667e-85e7-7ba5d37d770e
+2025-10-20T18:48:11.331+0530 [ERROR] vertex "aws_instance.web-1" error: creating EC2 Instance: operation error EC2: RunInstances, request canceled, context canceled
+2025-10-20T18:48:11.331+0530 [ERROR] vertex "aws_instance.web-1" error: execution halted
+2025-10-20T18:48:11.331+0530 [ERROR] vertex "aws_instance.web-1" error: execution halted
+2025-10-20T18:48:11.332+0530 [DEBUG] states/remote: state read serial is: 4; serial is: 4
+2025-10-20T18:48:11.332+0530 [DEBUG] states/remote: state read lineage is: 40f4fafa-c28c-667e-85e7-7ba5d37d770e; lineage is: 40f4fafa-c28c-667e-85e7-7ba5d37d770e
+2025-10-20T18:48:11.332+0530 [WARN]  terraform: stop complete
+[31m╷[0m[0m
+[31m│[0m [0m[1m[31mError: [0m[0m[1mexecution halted[0m
+[31m│[0m [0m
+[31m│[0m [0m[0m
+[31m╵[0m[0m
+[31m╷[0m[0m
+[31m│[0m [0m[1m[31mError: [0m[0m[1mexecution halted[0m
+[31m│[0m [0m
+[31m│[0m [0m[0m
+[31m╵[0m[0m
+[31m╷[0m[0m
+[31m│[0m [0m[1m[31mError: [0m[0m[1mcreating EC2 Instance: operation error EC2: RunInstances, request canceled, context canceled[0m
+[31m│[0m [0m
+[31m│[0m [0m[0m  with aws_instance.web-1,
+[31m│[0m [0m  on ec2.tf line 1, in resource "aws_instance" "web-1":
+[31m│[0m [0m   1: resource "aws_instance" "web-1" [4m{[0m[0m
+[31m│[0m [0m
+[31m╵[0m[0m
+2025-10-20T18:48:11.336+0530 [DEBUG] provider.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+2025-10-20T18:48:11.352+0530 [DEBUG] provider: plugin process exited: path=.terraform/providers/registry.terraform.io/hashicorp/aws/6.17.0/darwin_arm64/terraform-provider-aws_v6.17.0_x5 pid=1416
+2025-10-20T18:48:11.359+0530 [DEBUG] provider: plugin exited
